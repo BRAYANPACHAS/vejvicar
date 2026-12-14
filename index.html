@@ -677,11 +677,11 @@ footer{background:linear-gradient(180deg,#0a1266,#070d58);color:#dfe4ff;padding:
 "use strict";
 /* ---------- datos de la empresa: cambiar aquí ---------- */
 var DATA={
-  whatsapp:"51900000000",            /* número real, con código de país y sin espacios */
-  whatsappTexto:"+51 900 000 000",
-  esEjemplo:true,                    /* poner false cuando el número sea el real */
+  whatsapp:"51944265705",            /* número real, con código de país y sin espacios */
+  whatsappTexto:"+51 944 265 705",
+  esEjemplo:false,                    /* poner false cuando el número sea el real */
   correo:"", direccion:"", horario:"",
-  facebook:"", tiktok:"", instagram:"",
+  facebook:"", tiktok:"https://www.tiktok.com/@vejvicar", instagram:"",
   analytics:""                       /* código de Google Analytics, ej. "G-ABC123XYZ". Vacío = sin estadísticas */
 };
 /* ---------- estadísticas (Google Analytics): solo si hay código ---------- */
@@ -711,7 +711,7 @@ all("[data-wa]").forEach(function(a){a.href=wa("Hola VEJVICAR, quisiera informac
   if(DATA.direccion)li("Taller",DATA.direccion);
   if(DATA.horario)li("Horario",DATA.horario);
   if(DATA.facebook)li("Facebook","Ver página",DATA.facebook);
-  if(DATA.tiktok)li("TikTok","Ver perfil",DATA.tiktok);
+  if(DATA.tiktok)li("TikTok","@vejvicar",DATA.tiktok);
   if(DATA.instagram)li("Instagram","Ver perfil",DATA.instagram);
   if(DATA.esEjemplo)$("wa-note").textContent="El número de WhatsApp todavía es de ejemplo.";
 })();
