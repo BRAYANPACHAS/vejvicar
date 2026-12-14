@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow, noarchive, nosnippet">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#ffffff">
+<meta name="format-detection" content="telephone=no">
+<title>Acceso · VEJVICAR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#000080;--deep:#0a1266;--ink:#0d1238;--muted:#4f5785;--paper:#fff;--mist:#f1f3fb;--line:#cfd5ea;
+  --bad:#b3261e;--good:#1b6b3a;--amber:#ffb224;
+  --font:"Archivo",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --safe-t:env(safe-area-inset-top,0px);--safe-b:env(safe-area-inset-bottom,0px);
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;height:100%}
+body{margin:0;min-height:100%;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:17px;line-height:1.5;
+  -webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+::selection{background:var(--navy);color:#fff}
+button,input,select{font:inherit;color:inherit}
+button{touch-action:manipulation}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px;border-radius:8px}
+h1,h2{margin:0;font-weight:800;font-stretch:112%;letter-spacing:-.03em;line-height:1.02;text-wrap:balance}
+p{margin:0}
+
+.logo{display:block;width:150px;height:33px;background:var(--navy);
+  -webkit-mask:url(../img/logo.png) left center/contain no-repeat;mask:url(../img/logo.png) left center/contain no-repeat}
+
+/* ---------- pantalla de entrada ---------- */
+.gate{min-height:100vh;min-height:100dvh;display:grid;grid-template-rows:auto 1fr auto;
+  padding:calc(22px + var(--safe-t)) 22px calc(22px + var(--safe-b))}
+.gate main{display:grid;align-content:center;justify-items:center;padding:28px 0}
+.form{width:100%;max-width:360px;display:grid;gap:22px}
+.form h1{font-size:clamp(2.2rem,9vw,2.9rem)}
+.field{display:grid;gap:7px}
+.field label,.lbl{font-weight:650;font-size:.95rem}
+.hint{color:var(--muted);font-size:.9rem;margin-top:-2px}
+.box{position:relative;display:flex}
+.box input,.box select{width:100%;min-height:54px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;background:var(--paper);
+  font-size:17px;transition:border-color .2s,box-shadow .2s;caret-color:var(--navy)}
+.box select{appearance:none;-webkit-appearance:none;padding-right:44px;cursor:pointer}
+.box .chev{position:absolute;right:16px;top:50%;width:18px;height:18px;margin-top:-9px;color:var(--muted);pointer-events:none}
+.box input:hover,.box select:hover{border-color:#aab3d6}
+.box input:focus,.box select:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 4px rgba(0,0,128,.12)}
+.box input[aria-invalid="true"]{border-color:var(--bad)}
+.box.pw input{padding-right:58px}
+.eye{position:absolute;right:4px;top:4px;bottom:4px;width:48px;border:0;border-radius:9px;background:transparent;color:var(--muted);cursor:pointer;display:grid;place-items:center}
+.eye:hover{background:var(--mist);color:var(--navy)}
+.eye svg{width:22px;height:22px}
+.eye .off{display:none}.eye[aria-pressed="true"] .on{display:none}.eye[aria-pressed="true"] .off{display:block}
+.msg{min-height:1.5em;margin:-6px 0 -8px;color:var(--bad);font-size:.95rem;font-weight:550}
+.msg.ok{color:var(--good)}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border:0;border-radius:999px;
+  background:var(--navy);color:#fff;font-weight:700;font-stretch:108%;font-size:1.05rem;cursor:pointer;
+  box-shadow:0 10px 24px rgba(0,0,128,.2);transition:transform .15s,box-shadow .2s,background .2s}
+.btn:hover{background:var(--deep)}
+.btn:active{transform:scale(.98)}
+.btn[disabled]{cursor:progress;background:#3a3f8f;box-shadow:none}
+.spin{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.35);border-top-color:#fff;animation:sp .8s linear infinite}
+@keyframes sp{to{transform:rotate(1turn)}}
+.foot{display:flex;justify-content:center}
+.foot a,.lnk{color:var(--muted);font-size:.95rem;text-underline-offset:3px}
+.foot a:hover,.lnk:hover{color:var(--navy)}
+.lnk{background:none;border:0;padding:10px 14px;cursor:pointer;text-decoration:underline}
+
+/* ---------- elegir ---------- */
+.pick{width:100%;max-width:420px;display:grid;gap:14px}
+.pick h1{font-size:clamp(2rem,8vw,2.6rem);margin-bottom:8px}
+.go{display:flex;align-items:center;gap:16px;min-height:84px;padding:14px 20px;border:1.5px solid var(--line);border-radius:16px;
+  background:var(--paper);text-align:left;cursor:pointer;transition:border-color .2s,background .2s,transform .15s}
+.go:hover{border-color:var(--navy);background:var(--mist)}
+.go:active{transform:scale(.985)}
+.go .ic{flex:none;width:50px;height:50px;border-radius:12px;background:var(--navy);color:#fff;display:grid;place-items:center}
+.go .ic svg{width:26px;height:26px}
+.go b{flex:1;font-size:1.3rem;font-weight:750;font-stretch:110%;letter-spacing:-.01em}
+.go .ar{color:var(--navy);width:22px;height:22px;flex:none}
+.links{display:flex;flex-wrap:wrap;justify-content:center;gap:2px 4px;margin-top:10px}
+.who{color:var(--muted);font-size:.95rem;text-align:center;margin-top:6px}
+
+/* ---------- usuarios y contraseña ---------- */
+.adm{width:100%;max-width:460px;display:grid;gap:22px}
+.adm h1{font-size:clamp(2rem,8vw,2.6rem)}
+.adm h2{font-size:1.35rem;font-weight:750;font-stretch:108%;letter-spacing:-.015em}
+.ulist{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.ulist li{display:flex;align-items:center;gap:12px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ulist .nm{flex:1;min-width:0}
+.ulist b{display:block;font-weight:700;overflow-wrap:anywhere}
+.ulist span{display:block;color:var(--muted);font-size:.92rem}
+.ulist li.off b{color:var(--muted);text-decoration:line-through}
+.sm{flex:none;min-height:44px;padding:0 14px;border:1.5px solid var(--line);border-radius:999px;background:var(--paper);font-size:.92rem;font-weight:650;cursor:pointer}
+.sm:hover{border-color:var(--navy);color:var(--navy)}
+.sm.bad{color:var(--bad)}
+.sm.bad:hover{border-color:var(--bad)}
+.empty{color:var(--muted);padding:14px 0}
+.sub{display:grid;gap:18px;padding-top:6px}
+.checks{display:flex;flex-wrap:wrap;gap:10px}
+.chk{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:12px;cursor:pointer;font-weight:600}
+.chk input{width:20px;height:20px;accent-color:var(--navy);margin:0}
+.chk:has(input:checked){border-color:var(--navy);background:var(--mist)}
+.note{color:var(--muted);font-size:.92rem}
+
+/* ---------- dentro de una app ---------- */
+.app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;background:var(--paper)}
+.bar{display:flex;align-items:center;gap:8px;padding:calc(var(--safe-t) + 8px) 8px 8px;background:var(--deep);color:#fff}
+.bar button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
+.bar button:hover{background:rgba(255,255,255,.12)}
+.bar svg{width:18px;height:18px}
+.bar .t{flex:1;text-align:center;font-weight:750;font-stretch:110%;letter-spacing:.02em;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-transform:uppercase}
+.app iframe{width:100%;height:100%;border:0;display:block;background:var(--paper)}
+.loading{display:grid;place-items:center;color:var(--muted);padding:20px;text-align:center}
+
+@media (prefers-reduced-motion:reduce){*{transition:none!important}.spin{animation-duration:2.4s}}
+</style>
+</head>
+<body>
+
+<div class="gate" id="gate">
+  <header><a class="logo" href="../" aria-label="VEJVICAR, ir a la página principal"></a></header>
+  <main>
+    <form class="form" id="login" novalidate autocomplete="on">
+      <h1 id="t-login">Acceso</h1>
+      <div class="field">
+        <label for="u">Usuario</label>
+        <div class="box"><input id="u" name="username" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="64" required></div>
+      </div>
+      <div class="field">
+        <label for="p">Contraseña</label>
+        <div class="box pw">
+          <input id="p" name="password" type="password" autocomplete="current-password" maxlength="200" required>
+          <button class="eye" type="button" data-eye="p" aria-pressed="false" aria-label="Mostrar contraseña">
+            <svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>
+            <svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>
+          </button>
+        </div>
+      </div>
+      <p class="msg" id="msg" role="alert" aria-live="assertive"></p>
+      <button class="btn" id="go" type="submit">Entrar</button>
+    </form>
+
+    <div class="pick" id="pick" hidden>
+      <h1 id="t-pick" tabindex="-1">¿A dónde entras?</h1>
+      <div id="apps" style="display:grid;gap:14px"></div>
+      <p class="who" id="who"></p>
+      <div class="links">
+        <button class="lnk" type="button" id="to-users" hidden>Usuarios</button>
+        <button class="lnk" type="button" data-to="clave">Cambiar mi contraseña</button>
+        <button class="lnk" type="button" data-out>Salir</button>
+      </div>
+    </div>
+
+    <section class="adm" id="usuarios" hidden aria-labelledby="t-users">
+      <h1 id="t-users" tabindex="-1">Usuarios</h1>
+      <ul class="ulist" id="ulist"><li class="empty">Cargando…</li></ul>
+      <form class="sub" id="editu" hidden novalidate autocomplete="off" aria-labelledby="eu-t">
+        <h2 id="eu-t" tabindex="-1">Editar usuario</h2>
+        <div class="field">
+          <label for="er">Permiso</label>
+          <div class="box"><select id="er">
+            <option value="personal">Puede registrar y cambiar datos</option>
+            <option value="lectura">Solo puede mirar</option>
+            <option value="admin">Administrador (también maneja usuarios)</option>
+          </select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <fieldset class="field" style="border:0;margin:0;padding:0">
+          <legend class="lbl" style="padding:0;margin-bottom:7px">Puede entrar a</legend>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="ea-taller">Taller</label>
+            <label class="chk"><input type="checkbox" id="ea-almacen">Almacén</label>
+            <label class="chk"><input type="checkbox" id="ea-admin">Administración</label>
+          </div>
+        </fieldset>
+        <p class="msg" id="emsg" role="status" aria-live="polite"></p>
+        <button class="btn" id="ego" type="submit">Guardar cambios</button>
+        <button class="lnk" type="button" id="ecancel" style="justify-self:center">Cancelar</button>
+        <p class="note">El acceso a los datos cambia al instante. Las secciones que ve en la pantalla de inicio cambian la próxima vez que entre.</p>
+      </form>
+      <form class="sub" id="alta" novalidate autocomplete="off">
+        <h2>Nuevo usuario</h2>
+        <div class="field">
+          <label for="nu">Usuario</label>
+          <div class="box"><input id="nu" type="text" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" maxlength="32" aria-describedby="nu-h"></div>
+          <p class="hint" id="nu-h">Solo letras, números, punto o guion. Ejemplo: juan.quispe</p>
+        </div>
+        <div class="field">
+          <label for="np">Contraseña</label>
+          <div class="box pw"><input id="np" type="password" autocomplete="new-password" maxlength="200" aria-describedby="np-h">
+            <button class="eye" type="button" data-eye="np" aria-pressed="false" aria-label="Mostrar contraseña"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+          <p class="hint" id="np-h">Mínimo 10 caracteres. Entrégasela en persona.</p>
+        </div>
+        <div class="field">
+          <label for="nr">Permiso</label>
+          <div class="box"><select id="nr">
+            <option value="personal">Puede registrar y cambiar datos</option>
+            <option value="lectura">Solo puede mirar</option>
+            <option value="admin">Administrador (también maneja usuarios)</option>
+          </select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
+        </div>
+        <fieldset class="field" style="border:0;margin:0;padding:0">
+          <legend class="lbl" style="padding:0;margin-bottom:7px">Puede entrar a</legend>
+          <div class="checks">
+            <label class="chk"><input type="checkbox" id="na-taller" checked>Taller</label>
+            <label class="chk"><input type="checkbox" id="na-almacen" checked>Almacén</label>
+            <label class="chk"><input type="checkbox" id="na-admin">Administración</label>
+          </div>
+        </fieldset>
+        <p class="msg" id="amsg" role="status" aria-live="polite"></p>
+        <button class="btn" id="ago" type="submit">Crear usuario</button>
+        <p class="note">Si alguien olvida su contraseña, quítale el acceso y créale un usuario con otro nombre.</p>
+      </form>
+      <button class="lnk" type="button" data-to="elegir" style="justify-self:center">Volver</button>
+    </section>
+
+    <form class="adm" id="clave" hidden novalidate autocomplete="off" aria-labelledby="t-clave">
+      <h1 id="t-clave" tabindex="-1">Cambiar contraseña</h1>
+      <div class="field"><label for="c0">Contraseña actual</label><div class="box"><input id="c0" type="password" autocomplete="current-password" maxlength="200"></div></div>
+      <div class="field"><label for="c1">Contraseña nueva</label><div class="box"><input id="c1" type="password" autocomplete="new-password" maxlength="200" aria-describedby="c1-h"></div><p class="hint" id="c1-h">Mínimo 10 caracteres.</p></div>
+      <div class="field"><label for="c2">Repite la nueva</label><div class="box"><input id="c2" type="password" autocomplete="new-password" maxlength="200"></div></div>
+      <p class="msg" id="cmsg" role="status" aria-live="polite"></p>
+      <button class="btn" id="cgo" type="submit">Guardar contraseña</button>
+      <button class="lnk" type="button" data-to="elegir" style="justify-self:center">Volver</button>
+    </form>
+  </main>
+  <footer class="foot"><a href="../">Volver a la página principal</a></footer>
+</div>
+
+<div class="app" id="app" hidden>
+  <div class="bar">
+    <button type="button" data-to="elegir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>Volver</button>
+    <span class="t" id="apptitle"></span>
+    <button type="button" data-out>Salir</button>
+  </div>
+  <div class="loading" id="apploading">Abriendo…</div>
+</div>
+
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
+<script src="firebase-config.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)};
+var all=function(s){return [].slice.call(document.querySelectorAll(s))};
+var DOM="acceso.vejvicar.com.pe",TKEY="vj.t",FKEY="vj.f",IDLE=12*36e5;
+var NAMES={taller:"Taller",almacen:"Almacén",admin:"Administración"};
+var ROLES={admin:"Administrador",personal:"Registra y cambia datos",lectura:"Solo mira"};
+var ICONS={
+  taller:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
+  almacen:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
+  admin:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'};
+var cfg=window.VJ_FIREBASE,fb=window.firebase,auth=null,fs=null;
+var perfil=null,master=null,cache={},pkgP=null,booted=false,usersOff=null,frame=null;
+var subtle=window.crypto&&window.crypto.subtle;
+
+/* ---------- utilidades ---------- */
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function unb64(s){var b=atob(s),u=new Uint8Array(b.length);for(var i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u}
+function email(n){return n.trim().toLowerCase()+"@"+DOM}
+function okName(n){return /^[a-z0-9._-]{3,32}$/.test(n)}
+function loadPkg(){
+  if(window.VJ)return Promise.resolve(window.VJ);
+  if(pkgP)return pkgP;
+  pkgP=new Promise(function(ok,no){var s=document.createElement("script");s.src="paquete.js";s.async=true;
+    s.onload=function(){window.VJ?ok(window.VJ):no(new Error("net"))};s.onerror=function(){pkgP=null;no(new Error("net"))};document.head.appendChild(s)});
+  return pkgP;
+}
+function decrypt(keyRaw,blob){var all=unb64(blob);
+  return subtle.importKey("raw",keyRaw,"AES-GCM",false,["decrypt"]).then(function(k){
+    return subtle.decrypt({name:"AES-GCM",iv:all.slice(0,12)},k,all.slice(12))}).then(function(b){return new Uint8Array(b)})}
+function gunzip(u){
+  if(!("DecompressionStream" in window))return Promise.reject(new Error("old"));
+  return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
+
+/* ---------- tiempo sin uso ---------- */
+function stamp(){try{sessionStorage.setItem(TKEY,String(Date.now()))}catch(e){}}
+function idle(){try{var t=+sessionStorage.getItem(TKEY);return t&&Date.now()-t>IDLE}catch(e){return false}}
+
+/* ---------- freno a intentos seguidos ---------- */
+function fails(){try{return JSON.parse(localStorage.getItem(FKEY))||{n:0,u:0}}catch(e){return{n:0,u:0}}}
+function failed(){var f=fails();f.n++;f.u=f.n>=3?Date.now()+Math.min(300,Math.pow(2,f.n-2)*5)*1e3:0;try{localStorage.setItem(FKEY,JSON.stringify(f))}catch(e){}}
+function cleared(){try{localStorage.removeItem(FKEY)}catch(e){}}
+
+/* ---------- mostrar contraseña ---------- */
+all("[data-eye]").forEach(function(b){b.addEventListener("click",function(){var i=$(b.getAttribute("data-eye")),on=b.getAttribute("aria-pressed")!=="true";
+  b.setAttribute("aria-pressed",on);b.setAttribute("aria-label",on?"Ocultar contraseña":"Mostrar contraseña");i.type=on?"text":"password";i.focus()})});
+
+/* ---------- entrada ---------- */
+var form=$("login"),u=$("u"),p=$("p"),msg=$("msg"),go=$("go"),waitT=0,working=false;
+[u,p].forEach(function(el){el.addEventListener("input",function(){el.removeAttribute("aria-invalid");if(msg.textContent&&!waitT)msg.textContent=""})});
+function say(t,bad){msg.textContent=t;[u,p].forEach(function(el){bad?el.setAttribute("aria-invalid","true"):el.removeAttribute("aria-invalid")})}
+function busy(on){working=on;go.disabled=on;go.innerHTML=on?'<span class="spin" aria-hidden="true"></span>Comprobando…':"Entrar"}
+function wait(){var f=fails(),s=Math.ceil((f.u-Date.now())/1e3);if(s>0){say("Demasiados intentos. Espera "+s+" s.",false);go.disabled=true;
+  clearTimeout(waitT);waitT=setTimeout(wait,1000);return true}waitT=0;if(!working)go.disabled=false;if(/^Demasiados intentos\. Espera/.test(msg.textContent))msg.textContent="";return false}
+
+form.addEventListener("submit",function(e){e.preventDefault();
+  if(go.disabled||wait())return;
+  if(!auth){say(cfg?"No se pudo conectar. Revisa tu internet y recarga la página.":"El acceso todavía no está listo.",false);return}
+  var user=u.value.trim().toLowerCase(),pass=p.value;
+  if(!user||!pass){say(!user?"Escribe tu usuario.":"Escribe tu contraseña.",false);(!user?u:p).focus();return}
+  if(!okName(user)){failed();say("Usuario o contraseña incorrectos.",true);return}
+  busy(true);say("",false);
+  auth.signInWithEmailAndPassword(email(user),pass).then(function(){cleared();p.value="";stamp()})
+  .catch(function(err){busy(false);var c=(err&&err.code)||"";
+    if(/invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login|user-disabled/.test(c)){failed();p.value="";say("Usuario o contraseña incorrectos.",true);if(!wait())p.focus()}
+    else if(c==="auth/too-many-requests")say("Demasiados intentos. Espera unos minutos.",false);
+    else say("No se pudo conectar. Revisa tu internet e inténtalo otra vez.",false);
+  });
+});
+
+/* ---------- después de entrar ---------- */
+function onUser(fu){
+  if(!fu){perfil=null;master=null;cache={};window.VJ_PERFIL=null;stopUsers();booted=true;busy(false);route();return}
+  if(idle()){auth.signOut();return}
+  fs.collection("usuarios").doc(fu.uid).get().then(function(d){
+    var x=d.exists&&d.data();
+    if(!x||x.activo===false){var e=new Error("sin acceso");e.code="sin-acceso";throw e}
+    perfil={uid:fu.uid,u:x.u||fu.email.split("@")[0],rol:x.rol||"personal",apps:x.apps||{}};
+    return fs.collection("privado").doc("llave").get();
+  }).then(function(k){
+    if(!k.exists||!k.data().k){var e=new Error("llave");e.code="llave";throw e}
+    master=unb64(k.data().k);window.VJ_PERFIL=perfil;stamp();booted=true;busy(false);
+    if(!/^#(taller|almacen|admin|usuarios|clave|elegir)$/.test(location.hash))location.replace("#elegir");
+    route();loadPkg().catch(function(){});
+  }).catch(function(err){
+    var c=(err&&err.code)||"";busy(false);booted=true;perfil=null;master=null;
+    auth.signOut().finally(function(){
+      say(c==="sin-acceso"||c==="permission-denied"?"Este usuario no tiene acceso. Habla con el administrador.":
+          c==="llave"?"El acceso todavía no está listo. Habla con el administrador.":
+          "No se pudo conectar. Revisa tu internet e inténtalo otra vez.",false)});
+  });
+}
+function allowed(app){return perfil&&(perfil.rol==="admin"||perfil.apps[app]===true)}
+function paintPick(){
+  var h="";["taller","almacen","admin"].forEach(function(a){if(!allowed(a))return;
+    h+='<button class="go" type="button" data-open="'+a+'"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[a]+'</svg></span><b>'+NAMES[a]+'</b><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'});
+  $("apps").innerHTML=h||'<p class="note">Tu usuario todavía no tiene secciones asignadas. Habla con el administrador.</p>';
+  $("who").textContent="Entraste como "+perfil.u;
+  $("to-users").hidden=perfil.rol!=="admin";
+}
+
+/* ---------- abrir Taller o Almacén ---------- */
+var app=$("app"),loadingEl=$("apploading");
+function showApp(name){
+  $("gate").hidden=true;app.hidden=false;$("apptitle").textContent=NAMES[name];document.title=NAMES[name]+" · VEJVICAR";
+  if(frame&&frame.dataset.app===name)return;
+  if(frame){frame.remove();frame=null}
+  loadingEl.hidden=false;loadingEl.textContent="Abriendo…";
+  (cache[name]?Promise.resolve(cache[name]):loadPkg().then(function(pkg){return decrypt(master,pkg.a[name])}).then(gunzip).then(function(h){cache[name]=h;return h}))
+  .then(function(html){
+    if(location.hash!=="#"+name)return;
+    frame=document.createElement("iframe");frame.allow="fullscreen; screen-wake-lock";frame.allowFullscreen=true;frame.dataset.app=name;frame.title=NAMES[name];
+    frame.addEventListener("load",function(){try{var d=frame.contentDocument;["pointerdown","keydown"].forEach(function(ev){d.addEventListener(ev,stamp,{passive:true})})}catch(e){}});
+    frame.srcdoc=html;loadingEl.hidden=true;app.appendChild(frame);
+  }).catch(function(err){
+    loadingEl.textContent=err&&err.message==="old"?"Este navegador es muy antiguo. Actualízalo para entrar.":
+      err&&err.name==="OperationError"?"El acceso cambió. Sal y vuelve a entrar.":"No se pudo abrir. Revisa tu internet y vuelve a intentarlo.";
+  });
+}
+function showGate(which){
+  if(frame){frame.remove();frame=null}
+  app.hidden=true;$("gate").hidden=false;document.title="Acceso · VEJVICAR";
+  form.hidden=which!=="login";$("pick").hidden=which!=="pick";$("usuarios").hidden=which!=="usuarios";$("clave").hidden=which!=="clave";
+  if(which!=="usuarios")stopUsers();
+  var f={login:u,pick:$("t-pick"),usuarios:$("t-users"),clave:$("t-clave")}[which];
+  setTimeout(function(){if(f)f.focus({preventScroll:true})},0);
+  if(which==="login")wait();
+}
+/* antes de cerrar Taller o Almacén se pregunta si queda algo sin terminar (vale sin confirmar, formulario abierto, fotos subiendo) */
+var asked=false;
+function pendiente(){try{var w=frame&&frame.contentWindow;return w&&w.VJ_pendiente?String(w.VJ_pendiente()||""):""}catch(e){return""}}
+function leaveOk(){var t=pendiente();if(!t)return true;if(confirm(t+"\n\n¿Salir igual? Lo que no se guardó se perderá.")){asked=true;return true}return false}
+function route(){
+  var h=location.hash.slice(1);
+  if(frame&&perfil&&master&&h!==frame.dataset.app&&!asked&&!leaveOk()){   // botón atrás del celular con algo sin terminar: se queda
+    var a=frame.dataset.app;history.forward();setTimeout(function(){if(frame&&frame.dataset.app===a&&location.hash!=="#"+a)location.replace("#"+a)},400);return}
+  asked=false;
+  if(!perfil||!master){
+    if(!booted&&auth){showGate("login");go.disabled=true;go.innerHTML='<span class="spin" aria-hidden="true"></span>Cargando…';return}
+    if(go.innerHTML.indexOf("Cargando")>=0)busy(false);
+    showGate("login");if(h)history.replaceState(null,"",location.pathname);return}
+  if(idle()){out();return}
+  stamp();
+  if((h==="taller"||h==="almacen"||h==="admin")&&allowed(h))showApp(h);
+  else if(h==="usuarios"&&perfil.rol==="admin"){showGate("usuarios");watchUsers()}
+  else if(h==="clave")showGate("clave");
+  else{if(h!=="elegir")location.replace("#elegir");paintPick();showGate("pick")}
+}
+function out(){if(auth)auth.signOut();try{sessionStorage.removeItem(TKEY)}catch(e){}history.replaceState(null,"",location.pathname);msg.textContent=""}
+document.addEventListener("click",function(e){
+  var o=e.target.closest("[data-open]");if(o){location.hash=o.getAttribute("data-open");return}
+  var t=e.target.closest("[data-to]");if(t){if(leaveOk())location.hash=t.getAttribute("data-to");return}
+  if(e.target.closest("[data-out]")&&leaveOk())out();
+});
+$("to-users").addEventListener("click",function(){location.hash="usuarios"});
+window.addEventListener("hashchange",route);
+window.addEventListener("beforeunload",function(e){if(pendiente()){e.preventDefault();e.returnValue=""}});
+document.addEventListener("visibilitychange",function(){if(!document.hidden&&perfil&&idle())out()});
+
+/* ---------- usuarios (solo administrador) ---------- */
+function stopUsers(){if(usersOff){usersOff();usersOff=null}var ef=$("editu");if(ef)ef.hidden=true}
+function watchUsers(){
+  if(usersOff)return;
+  usersOff=fs.collection("usuarios").onSnapshot(function(q){
+    var l=q.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return String(a.u).localeCompare(String(b.u))});ulistData=l;
+    $("ulist").innerHTML=l.length?l.map(function(x){
+      var apps=x.rol==="admin"?"Todas las secciones":["taller","almacen","admin"].filter(function(a){return x.apps&&x.apps[a]}).map(function(a){return NAMES[a]}).join(", ").replace(/, ([^,]*)$/," y $1")||"Ninguna sección";
+      var me=x.id===perfil.uid,off=x.activo===false;
+      return '<li class="'+(off?"off":"")+'"><div class="nm"><b>'+esc(x.u)+(me?" (tú)":"")+'</b><span>'+(off?"Sin acceso":esc(ROLES[x.rol]||x.rol)+" · "+apps)+'</span></div>'+
+        (me?"":(off?"":'<button class="sm" type="button" data-edit="'+esc(x.id)+'">Editar</button>')+'<button class="sm'+(off?"":" bad")+'" type="button" data-tog="'+esc(x.id)+'" data-on="'+(off?1:0)+'" data-n="'+esc(x.u)+'">'+(off?"Devolver acceso":"Quitar acceso")+'</button>')+'</li>'}).join(""):'<li class="empty">Aún no hay usuarios.</li>';
+  },function(){$("ulist").innerHTML='<li class="empty">No se pudo cargar la lista. Revisa tu internet.</li>'});
+}
+$("ulist").addEventListener("click",function(e){var ed=e.target.closest("[data-edit]");if(ed){editUser(ed.getAttribute("data-edit"));return}var b=e.target.closest("[data-tog]");if(!b)return;
+  var on=b.getAttribute("data-on")==="1",n=b.getAttribute("data-n");
+  if(!on&&!confirm("¿Quitar el acceso a "+n+"? Ya no podrá entrar ni ver datos."))return;
+  b.disabled=true;fs.collection("usuarios").doc(b.getAttribute("data-tog")).update({activo:on}).catch(function(){b.disabled=false;alert("No se pudo cambiar. Revisa tu internet.")})});
+
+/* editar el permiso y las secciones de un usuario ya creado */
+var ulistData=[],editId=null,editu=$("editu"),emsg=$("emsg"),ego=$("ego");
+function esay(t,ok){emsg.textContent=t;emsg.className="msg"+(ok?" ok":"")}
+function editUser(id){var x=ulistData.filter(function(y){return y.id===id})[0];if(!x)return;editId=id;
+  $("eu-t").textContent="Editar a "+x.u;$("er").value=ROLES[x.rol]?x.rol:"personal";
+  $("ea-taller").checked=!!(x.apps&&x.apps.taller);$("ea-almacen").checked=!!(x.apps&&x.apps.almacen);$("ea-admin").checked=!!(x.apps&&x.apps.admin);
+  esay("");editu.hidden=false;editu.scrollIntoView({block:"start"});$("eu-t").focus({preventScroll:true})}
+$("ecancel").addEventListener("click",function(){editu.hidden=true;editId=null});
+editu.addEventListener("submit",function(e){e.preventDefault();if(ego.disabled||!editId)return;
+  var rol=$("er").value,apps={taller:$("ea-taller").checked,almacen:$("ea-almacen").checked,admin:$("ea-admin").checked};
+  if(rol!=="admin"&&!apps.taller&&!apps.almacen&&!apps.admin){esay("Marca al menos una sección.");return}
+  ego.disabled=true;esay("");
+  fs.collection("usuarios").doc(editId).update({rol:rol,apps:apps}).then(function(){esay("Listo: cambios guardados.",true);setTimeout(function(){editu.hidden=true;editId=null},1500)})
+  .catch(function(){esay("No se pudo guardar. Revisa tu internet.")}).finally(function(){ego.disabled=false});
+});
+
+var alta=$("alta"),amsg=$("amsg"),ago=$("ago");
+function asay(t,ok){amsg.textContent=t;amsg.className="msg"+(ok?" ok":"")}
+alta.addEventListener("submit",function(e){e.preventDefault();if(ago.disabled)return;
+  var n=$("nu").value.trim().toLowerCase(),pw=$("np").value,rol=$("nr").value,apps={taller:$("na-taller").checked,almacen:$("na-almacen").checked,admin:$("na-admin").checked};
+  if(!okName(n)){asay("El usuario debe tener de 3 a 32 letras, números, punto o guion, sin espacios.");$("nu").focus();return}
+  if(pw.length<10){asay("La contraseña debe tener al menos 10 caracteres.");$("np").focus();return}
+  if(rol!=="admin"&&!apps.taller&&!apps.almacen&&!apps.admin){asay("Marca al menos una sección.");return}
+  ago.disabled=true;ago.innerHTML='<span class="spin" aria-hidden="true"></span>Creando…';asay("");
+  var sec=fb.apps.filter(function(a){return a.name==="alta"})[0]||fb.initializeApp(cfg,"alta");
+  sec.auth().setPersistence(fb.auth.Auth.Persistence.NONE).then(function(){return sec.auth().createUserWithEmailAndPassword(email(n),pw)})
+  .then(function(c){var uid=c.user.uid;return sec.auth().signOut().then(function(){
+    return fs.collection("usuarios").doc(uid).set({u:n,rol:rol,apps:apps,activo:true,d:Date.now(),por:perfil.u})})})
+  .then(function(){alta.reset();asay("Listo: "+n+" ya puede entrar.",true)})
+  .catch(function(err){var c=(err&&err.code)||"";
+    asay(c==="auth/email-already-in-use"?"Ese nombre ya existe o existió antes. Usa otro.":c==="auth/weak-password"?"Esa contraseña es muy débil. Usa una más larga.":"No se pudo crear. Revisa tu internet e inténtalo otra vez.")})
+  .finally(function(){ago.disabled=false;ago.textContent="Crear usuario"});
+});
+
+/* ---------- cambiar mi contraseña ---------- */
+var clave=$("clave"),cmsg=$("cmsg"),cgo=$("cgo");
+function csay(t,ok){cmsg.textContent=t;cmsg.className="msg"+(ok?" ok":"")}
+clave.addEventListener("submit",function(e){e.preventDefault();if(cgo.disabled)return;
+  var a=$("c0").value,b=$("c1").value,c=$("c2").value,fu=auth.currentUser;
+  if(!a){csay("Escribe tu contraseña actual.");$("c0").focus();return}
+  if(b.length<10){csay("La nueva debe tener al menos 10 caracteres.");$("c1").focus();return}
+  if(b!==c){csay("Las contraseñas nuevas no coinciden.");$("c2").focus();return}
+  cgo.disabled=true;csay("");
+  fu.reauthenticateWithCredential(fb.auth.EmailAuthProvider.credential(fu.email,a)).then(function(){return fu.updatePassword(b)})
+  .then(function(){clave.reset();csay("Listo. Desde ahora entra con tu contraseña nueva.",true)})
+  .catch(function(err){var k=(err&&err.code)||"";csay(/wrong-password|invalid-credential/.test(k)?"Tu contraseña actual no es correcta.":k==="auth/too-many-requests"?"Demasiados intentos. Espera unos minutos.":"No se pudo cambiar. Revisa tu internet.")})
+  .finally(function(){cgo.disabled=false});
+});
+
+/* ---------- arranque ---------- */
+if(!subtle||!window.TextEncoder){showGate("login");say("Este navegador no puede abrir el acceso. Actualízalo o usa Chrome o Safari.",false);return}
+if(!cfg||!fb){booted=true;showGate("login");say(cfg?"No se pudo conectar. Revisa tu internet y recarga la página.":"El acceso todavía no está listo.",false);return}
+fb.initializeApp(cfg);auth=fb.auth();fs=fb.firestore();
+fs.enablePersistence({synchronizeTabs:true}).catch(function(){});
+auth.setPersistence(fb.auth.Auth.Persistence.SESSION).catch(function(){});
+route();
+auth.onAuthStateChanged(onUser);
+})();
+</script>
+</body>
+</html>
