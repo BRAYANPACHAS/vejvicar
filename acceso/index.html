@@ -108,7 +108,7 @@ p{margin:0}
 .note{color:var(--muted);font-size:.92rem}
 
 /* ---------- dentro de una app ---------- */
-.app{position:fixed;inset:0;display:grid;grid-template-rows:auto 1fr;background:var(--paper)}
+.app{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;height:var(--appH,100dvh);display:grid;grid-template-rows:auto 1fr;background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
 .bar{display:flex;align-items:center;gap:8px;padding:calc(var(--safe-t) + 8px) 8px 8px;background:var(--deep);color:#fff}
 .bar button{min-height:40px;padding:0 12px;border:0;border-radius:10px;background:transparent;color:#fff;font-size:.95rem;font-weight:600;cursor:pointer;display:flex;align-items:center;gap:6px}
 .bar button:hover{background:rgba(255,255,255,.12)}
@@ -166,6 +166,7 @@ p{margin:0}
           <div class="box"><select id="er">
             <option value="personal">Puede registrar y cambiar datos</option>
             <option value="lectura">Solo puede mirar</option>
+            <option value="pedidos">Solo hace pedidos al Almacén (sin precios)</option>
             <option value="admin">Administrador (también maneja usuarios)</option>
           </select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
         </div>
@@ -200,6 +201,7 @@ p{margin:0}
           <div class="box"><select id="nr">
             <option value="personal">Puede registrar y cambiar datos</option>
             <option value="lectura">Solo puede mirar</option>
+            <option value="pedidos">Solo hace pedidos al Almacén (sin precios)</option>
             <option value="admin">Administrador (también maneja usuarios)</option>
           </select><svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></div>
         </div>
@@ -251,7 +253,7 @@ var $=function(i){return document.getElementById(i)};
 var all=function(s){return [].slice.call(document.querySelectorAll(s))};
 var DOM="acceso.vejvicar.com.pe",TKEY="vj.t",FKEY="vj.f",IDLE=12*36e5;
 var NAMES={taller:"Taller",almacen:"Almacén",admin:"Administración"};
-var ROLES={admin:"Administrador",personal:"Registra y cambia datos",lectura:"Solo mira"};
+var ROLES={admin:"Administrador",personal:"Registra y cambia datos",lectura:"Solo mira",pedidos:"Solo pedidos al Almacén"};
 var ICONS={
   taller:'<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/>',
   almacen:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
@@ -337,7 +339,10 @@ function onUser(fu){
           "No se pudo conectar. Revisa tu internet e inténtalo otra vez.",false)});
   });
 }
-function allowed(app){return perfil&&(perfil.rol==="admin"||perfil.apps[app]===true)}
+/* alto real visible (en iPhone la barra de Safari tapa la parte de abajo si se usa 100vh) */
+(function(){function fit(){var h=(window.visualViewport&&window.visualViewport.height)||window.innerHeight;document.documentElement.style.setProperty("--appH",Math.round(h)+"px")}
+fit();addEventListener("resize",fit);addEventListener("orientationchange",function(){setTimeout(fit,300)});if(window.visualViewport)visualViewport.addEventListener("resize",fit)})();
+function allowed(app){return perfil&&(perfil.rol==="pedidos"?app==="almacen":(perfil.rol==="admin"||perfil.apps[app]===true))}
 function paintPick(){
   var h="";["taller","almacen","admin"].forEach(function(a){if(!allowed(a))return;
     h+='<button class="go" type="button" data-open="'+a+'"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICONS[a]+'</svg></span><b>'+NAMES[a]+'</b><svg class="ar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>'});
@@ -356,6 +361,8 @@ function showApp(name){
   (cache[name]?Promise.resolve(cache[name]):loadPkg().then(function(pkg){return decrypt(master,pkg.a[name])}).then(gunzip).then(function(h){cache[name]=h;return h}))
   .then(function(html){
     if(location.hash!=="#"+name)return;
+    if(frame&&frame.dataset.app===name)return;   // ya se abrió (dos avisos seguidos)
+    if(frame){frame.remove();frame=null}
     frame=document.createElement("iframe");frame.allow="fullscreen; screen-wake-lock";frame.allowFullscreen=true;frame.dataset.app=name;frame.title=NAMES[name];
     frame.addEventListener("load",function(){try{var d=frame.contentDocument;["pointerdown","keydown"].forEach(function(ev){d.addEventListener(ev,stamp,{passive:true})})}catch(e){}});
     frame.srcdoc=html;loadingEl.hidden=true;app.appendChild(frame);
@@ -382,6 +389,7 @@ function route(){
   if(frame&&perfil&&master&&h!==frame.dataset.app&&!asked&&!leaveOk()){   // botón atrás del celular con algo sin terminar: se queda
     var a=frame.dataset.app;history.forward();setTimeout(function(){if(frame&&frame.dataset.app===a&&location.hash!=="#"+a)location.replace("#"+a)},400);return}
   asked=false;
+  if(perfil&&master&&perfil.rol==="pedidos"&&h!=="almacen"&&h!=="clave"){location.replace("#almacen");return}
   if(!perfil||!master){
     if(!booted&&auth){showGate("login");go.disabled=true;go.innerHTML='<span class="spin" aria-hidden="true"></span>Cargando…';return}
     if(go.innerHTML.indexOf("Cargando")>=0)busy(false);
@@ -411,7 +419,7 @@ function watchUsers(){
   usersOff=fs.collection("usuarios").onSnapshot(function(q){
     var l=q.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return String(a.u).localeCompare(String(b.u))});ulistData=l;
     $("ulist").innerHTML=l.length?l.map(function(x){
-      var apps=x.rol==="admin"?"Todas las secciones":["taller","almacen","admin"].filter(function(a){return x.apps&&x.apps[a]}).map(function(a){return NAMES[a]}).join(", ").replace(/, ([^,]*)$/," y $1")||"Ninguna sección";
+      var apps=x.rol==="admin"?"Todas las secciones":x.rol==="pedidos"?"arma pedidos y ve cuándo están listos":["taller","almacen","admin"].filter(function(a){return x.apps&&x.apps[a]}).map(function(a){return NAMES[a]}).join(", ").replace(/, ([^,]*)$/," y $1")||"Ninguna sección";
       var me=x.id===perfil.uid,off=x.activo===false;
       return '<li class="'+(off?"off":"")+'"><div class="nm"><b>'+esc(x.u)+(me?" (tú)":"")+'</b><span>'+(off?"Sin acceso":esc(ROLES[x.rol]||x.rol)+" · "+apps)+'</span></div>'+
         (me?"":(off?"":'<button class="sm" type="button" data-edit="'+esc(x.id)+'">Editar</button>')+'<button class="sm'+(off?"":" bad")+'" type="button" data-tog="'+esc(x.id)+'" data-on="'+(off?1:0)+'" data-n="'+esc(x.u)+'">'+(off?"Devolver acceso":"Quitar acceso")+'</button>')+'</li>'}).join(""):'<li class="empty">Aún no hay usuarios.</li>';
@@ -428,10 +436,12 @@ function esay(t,ok){emsg.textContent=t;emsg.className="msg"+(ok?" ok":"")}
 function editUser(id){var x=ulistData.filter(function(y){return y.id===id})[0];if(!x)return;editId=id;
   $("eu-t").textContent="Editar a "+x.u;$("er").value=ROLES[x.rol]?x.rol:"personal";
   $("ea-taller").checked=!!(x.apps&&x.apps.taller);$("ea-almacen").checked=!!(x.apps&&x.apps.almacen);$("ea-admin").checked=!!(x.apps&&x.apps.admin);
-  esay("");editu.hidden=false;editu.scrollIntoView({block:"start"});$("eu-t").focus({preventScroll:true})}
+  rolE();esay("");editu.hidden=false;editu.scrollIntoView({block:"start"});$("eu-t").focus({preventScroll:true})}
 $("ecancel").addEventListener("click",function(){editu.hidden=true;editId=null});
+function rolSec(sel,chk){var fsx=$(chk).closest("fieldset");function f(){fsx.hidden=$(sel).value==="pedidos"}$(sel).addEventListener("change",f);f();return f}
+var rolE=rolSec("er","ea-taller"),rolN=rolSec("nr","na-taller");
 editu.addEventListener("submit",function(e){e.preventDefault();if(ego.disabled||!editId)return;
-  var rol=$("er").value,apps={taller:$("ea-taller").checked,almacen:$("ea-almacen").checked,admin:$("ea-admin").checked};
+  var rol=$("er").value,apps=rol==="pedidos"?{taller:false,almacen:true,admin:false}:{taller:$("ea-taller").checked,almacen:$("ea-almacen").checked,admin:$("ea-admin").checked};
   if(rol!=="admin"&&!apps.taller&&!apps.almacen&&!apps.admin){esay("Marca al menos una sección.");return}
   ego.disabled=true;esay("");
   fs.collection("usuarios").doc(editId).update({rol:rol,apps:apps}).then(function(){esay("Listo: cambios guardados.",true);setTimeout(function(){editu.hidden=true;editId=null},1500)})
@@ -441,7 +451,7 @@ editu.addEventListener("submit",function(e){e.preventDefault();if(ego.disabled||
 var alta=$("alta"),amsg=$("amsg"),ago=$("ago");
 function asay(t,ok){amsg.textContent=t;amsg.className="msg"+(ok?" ok":"")}
 alta.addEventListener("submit",function(e){e.preventDefault();if(ago.disabled)return;
-  var n=$("nu").value.trim().toLowerCase(),pw=$("np").value,rol=$("nr").value,apps={taller:$("na-taller").checked,almacen:$("na-almacen").checked,admin:$("na-admin").checked};
+  var n=$("nu").value.trim().toLowerCase(),pw=$("np").value,rol=$("nr").value,apps=rol==="pedidos"?{taller:false,almacen:true,admin:false}:{taller:$("na-taller").checked,almacen:$("na-almacen").checked,admin:$("na-admin").checked};
   if(!okName(n)){asay("El usuario debe tener de 3 a 32 letras, números, punto o guion, sin espacios.");$("nu").focus();return}
   if(pw.length<10){asay("La contraseña debe tener al menos 10 caracteres.");$("np").focus();return}
   if(rol!=="admin"&&!apps.taller&&!apps.almacen&&!apps.admin){asay("Marca al menos una sección.");return}
