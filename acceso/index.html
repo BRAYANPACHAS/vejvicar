@@ -259,7 +259,7 @@ var ICONS={
   almacen:'<path d="M21 8l-9-5-9 5v8l9 5 9-5z"/><path d="M3 8l9 5 9-5M12 13v8"/>',
   admin:'<rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/>'};
 var cfg=window.VJ_FIREBASE,fb=window.firebase,auth=null,fs=null;
-var perfil=null,master=null,cache={},pkgP=null,booted=false,usersOff=null,frame=null;
+var perfil=null,master=null,master0=null,cache={},pkgP=null,booted=false,usersOff=null,frame=null;   /* master0 = llave anterior, mientras se publica la nueva */
 var subtle=window.crypto&&window.crypto.subtle;
 
 /* ---------- utilidades ---------- */
@@ -319,7 +319,7 @@ form.addEventListener("submit",function(e){e.preventDefault();
 
 /* ---------- después de entrar ---------- */
 function onUser(fu){
-  if(!fu){perfil=null;master=null;cache={};window.VJ_PERFIL=null;stopUsers();booted=true;busy(false);route();return}
+  if(!fu){perfil=null;master=null;master0=null;cache={};window.VJ_PERFIL=null;stopUsers();booted=true;busy(false);route();return}
   if(idle()){auth.signOut();return}
   fs.collection("usuarios").doc(fu.uid).get().then(function(d){
     var x=d.exists&&d.data();
@@ -328,11 +328,11 @@ function onUser(fu){
     return fs.collection("privado").doc("llave").get();
   }).then(function(k){
     if(!k.exists||!k.data().k){var e=new Error("llave");e.code="llave";throw e}
-    master=unb64(k.data().k);window.VJ_PERFIL=perfil;stamp();booted=true;busy(false);
+    master=unb64(k.data().k);master0=k.data().k0?unb64(k.data().k0):null;window.VJ_PERFIL=perfil;stamp();booted=true;busy(false);
     if(!/^#(taller|almacen|admin|usuarios|clave|elegir)$/.test(location.hash))location.replace("#elegir");
     route();loadPkg().catch(function(){});
   }).catch(function(err){
-    var c=(err&&err.code)||"";busy(false);booted=true;perfil=null;master=null;
+    var c=(err&&err.code)||"";busy(false);booted=true;perfil=null;master=null;master0=null;
     auth.signOut().finally(function(){
       say(c==="sin-acceso"||c==="permission-denied"?"Este usuario no tiene acceso. Habla con el administrador.":
           c==="llave"?"El acceso todavía no está listo. Habla con el administrador.":
@@ -358,7 +358,9 @@ function showApp(name){
   if(frame&&frame.dataset.app===name)return;
   if(frame){frame.remove();frame=null}
   loadingEl.hidden=false;loadingEl.textContent="Abriendo…";
-  (cache[name]?Promise.resolve(cache[name]):loadPkg().then(function(pkg){return decrypt(master,pkg.a[name])}).then(gunzip).then(function(h){cache[name]=h;return h}))
+  (cache[name]?Promise.resolve(cache[name]):loadPkg().then(function(pkg){return decrypt(master,pkg.a[name]).catch(function(e){
+    /* recién cambiada la llave: el paquete publicado (o el guardado por el navegador) todavía es de la llave anterior */
+    if(master0&&e&&e.name==="OperationError")return decrypt(master0,pkg.a[name]);throw e})}).then(gunzip).then(function(h){cache[name]=h;return h}))
   .then(function(html){
     if(location.hash!=="#"+name)return;
     if(frame&&frame.dataset.app===name)return;   // ya se abrió (dos avisos seguidos)
