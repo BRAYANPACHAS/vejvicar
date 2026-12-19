@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>VEJVICAR · Fabricación de buses sobre tu chasis</title>
-<meta name="description" content="VEJVICAR fabrica buses completos sobre chasis Hyundai, Isuzu, Yutong, Foton, Mitsubishi e Hino. También pinta y repara buses.">
+<title>VEJVICAR · Fabricación de buses y carrocerías en Perú</title>
+<meta name="description" content="Fabricamos la carrocería completa de tu bus en Perú, sobre chasis Hyundai, Isuzu, Yutong, Foton, Mitsubishi o Hino. También pintamos y reparamos buses. Cotiza por WhatsApp.">
 <meta name="theme-color" content="#05070f">
 <link rel="canonical" href="https://brayanpachas.github.io/vejvicar/">
 <link rel="icon" href="img/icono-32.png" sizes="32x32" type="image/png">
@@ -14,16 +14,19 @@
 <meta property="og:locale" content="es_PE">
 <meta property="og:site_name" content="VEJVICAR">
 <meta property="og:title" content="VEJVICAR · Fabricación de buses sobre tu chasis">
-<meta property="og:description" content="VEJVICAR fabrica buses completos sobre chasis Hyundai, Isuzu, Yutong, Foton, Mitsubishi e Hino. También pinta y repara buses.">
+<meta property="og:description" content="Fabricamos la carrocería completa de tu bus en Perú, sobre chasis Hyundai, Isuzu, Yutong, Foton, Mitsubishi o Hino. También pintamos y reparamos buses. Cotiza por WhatsApp.">
 <meta property="og:url" content="https://brayanpachas.github.io/vejvicar/">
 <meta property="og:image" content="https://brayanpachas.github.io/vejvicar/img/v3/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Bus nuevo fabricado por VEJVICAR, de noche y con los faros encendidos">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://brayanpachas.github.io/vejvicar/#empresa","name":"VEJVICAR","url":"https://brayanpachas.github.io/vejvicar/","logo":"https://brayanpachas.github.io/vejvicar/img/icono-192.png","image":"https://brayanpachas.github.io/vejvicar/img/v3/og.jpg","description":"Fabricación de buses y carrocerías sobre el chasis del cliente, pintado y reparación de buses en Perú.","telephone":"+51944265705","areaServed":{"@type":"Country","name":"Perú"},"contactPoint":{"@type":"ContactPoint","telephone":"+51944265705","contactType":"sales","areaServed":"PE","availableLanguage":"es"},"sameAs":["https://www.tiktok.com/@vejvicar"]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wdth,wght@0,62..125,100..900;1,62..125,100..900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/pagina.css?v=17">
+<link rel="stylesheet" href="css/pagina.css?v=26">
+<script>/* abrieron el enlace de un bus pintado: se muestra primero ese bus */if(/[?&]e=[a-z-]+&c=/.test(location.search))document.documentElement.classList.add("regalado")</script>
 <noscript><style>.obra{height:auto}.escena{position:relative;height:auto}.foto{opacity:1;width:100%;height:56vw}.txt,.paso{position:relative;visibility:visible;opacity:1}</style></noscript>
 </head>
 <body>
@@ -37,13 +40,19 @@
 <div class="menu" id="menu" hidden><a href="#chasis">Chasis</a><a href="#pintado">Pintado</a><a href="#detalles">Equipamiento</a><a href="#reparacion">Reparación</a><a href="#preguntas">Preguntas</a><a class="btn a" href="#cotizar">Cotizar mi bus</a></div>
 
 <main>
+<section class="regalo" id="regalo" data-led="TU BUS" aria-labelledby="rg-h">
+  <canvas id="rg-cv" role="img" aria-label="Bus VEJVICAR pintado"></canvas><div class="rg-esc" id="rg-esc"></div>
+  <div class="wrap rg-txt"><h2 id="rg-h">Así quedaría tu bus</h2><div><p class="lead">Lo fabricamos así sobre tu chasis, o pintamos con este diseño el bus que ya tienes.</p>
+    <div class="acc"><a class="btn a" href="#cotizar" id="rg-cot">Cotizar este bus</a><a class="btn b" href="#pintado">Cambiar el diseño</a></div></div></div>
+</section>
+
 <section class="obra" id="inicio" aria-label="Cómo fabricamos un bus">
   <div class="escena" id="escena">
-    <div class="gigante" id="gigante" aria-hidden="true">VEJVICAR</div>
+    <div class="gigante" id="gigante" aria-hidden="true"><i style="--a:0.00000;--n:0.14909"><b></b></i><i style="--a:0.14909;--n:0.12410"><b></b></i><i style="--a:0.27319;--n:0.11563"><b></b></i><i style="--a:0.38882;--n:0.15375"><b></b></i><i style="--a:0.54257;--n:0.03960"><b></b></i><i style="--a:0.58217;--n:0.13342"><b></b></i><i style="--a:0.71559;--n:0.15396"><b></b></i><i style="--a:0.86955;--n:0.13045"><b></b></i></div>
     <div class="piso" id="piso"></div>
     <canvas id="puntos" aria-hidden="true"></canvas>
     <div class="foto" id="foto">
-      <img class="tenue" src="img/v3/bus-noche-2000.webp" srcset="img/v3/bus-noche-1100.webp 1100w, img/v3/bus-noche-2000.webp 2000w" sizes="(max-width:900px) 160vw, 1300px" width="2000" height="1125" alt="Bus nuevo fabricado por VEJVICAR, con faros LED y neblineros encendidos">
+      <img class="tenue" fetchpriority="high" src="img/v3/bus-noche-2000.webp" srcset="img/v3/bus-noche-1100.webp 1100w, img/v3/bus-noche-2000.webp 2000w" sizes="(max-width:900px) 160vw, 1300px" width="2000" height="1125" alt="Bus nuevo fabricado por VEJVICAR, con faros LED y neblineros encendidos">
       <img class="luz" src="img/v3/bus-noche-2000.webp" srcset="img/v3/bus-noche-1100.webp 1100w, img/v3/bus-noche-2000.webp 2000w" sizes="(max-width:900px) 160vw, 1300px" width="2000" height="1125" alt="">
       <i class="foco " style="left:53.88%;top:72.22%;--s:0.2;--retra:0s;--fin:0.8"></i><i class="foco " style="left:77.19%;top:69.78%;--s:0.15;--retra:0.08s;--fin:0.8"></i><i class="foco " style="left:53.12%;top:82.78%;--s:0.11;--retra:0.16s;--fin:0.8"></i><i class="foco " style="left:76.38%;top:78.44%;--s:0.08;--retra:0.2s;--fin:0.8"></i><i class="foco am" style="left:66.44%;top:75.56%;--s:0.12;--retra:0.45s;--fin:0.9"></i><i class="foco am" style="left:69.56%;top:74.67%;--s:0.12;--retra:0.55s;--fin:0.9"></i><i class="foco am" style="left:72.50%;top:74.00%;--s:0.12;--retra:0.65s;--fin:0.9"></i><i class="foco raya" style="left:53.9%;top:72.2%;--fin:.5"></i>
     </div>
@@ -77,7 +86,7 @@
       <div class="datos"><div><label class="t" for="empresa">Nombre de tu empresa</label><input class="campo" id="empresa" type="text" maxlength="26" autocomplete="organization" placeholder="Ej.: Transportes Lima" spellcheck="false"></div>
         <div><label class="t" for="ruta">Ruta</label><input class="campo" id="ruta" type="text" maxlength="60" autocomplete="off" placeholder="Ej.: Ate - Surco - Callao" spellcheck="false"></div>
         <div class="sublogo"><label class="btn b" for="logo">Subir tu logo</label><input type="file" id="logo" accept="image/png,image/jpeg,image/webp"><button type="button" id="logo-q" hidden>Quitar logo</button><p id="logo-m" aria-live="polite"></p></div>
-        <div class="acc"><button class="btn b" type="button" id="bajar">Guardar imagen</button><a class="btn a" href="#cotizar" id="usar">Cotizar este diseño</a></div></div>
+        <div class="acc"><button class="btn b" type="button" id="compartir"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.600 13.500l6.800 4M15.400 6.500l-6.800 4"/><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/></svg>Compartir</button><button class="btn b" type="button" id="bajar">Guardar imagen</button><a class="btn a" href="#cotizar" id="usar">Cotizar este diseño</a></div><p class="com-m" id="com-m" aria-live="polite"></p></div>
     </div>
   </div>
 </div></section>
@@ -85,7 +94,7 @@
 <section id="vueltas" class="sec osc" data-led="BUS NUEVO" aria-labelledby="t-vu"><div class="wrap vuelta">
   <div><h2 id="t-vu">Dale la vuelta al bus</h2><p class="lead" style="margin-top:18px">Arrástralo hacia los lados. Es un bus hecho en nuestro taller sobre chasis Hyundai.</p>
     <div class="flechas"><button type="button" id="gi" aria-label="Girar a la izquierda"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button><button type="button" id="gd" aria-label="Girar a la derecha"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button></div></div>
-  <div class="giro" id="giro" role="group" aria-label="Bus en 360 grados. Gíralo con las flechas del teclado." tabindex="0"><img src="img/giro/g-07.webp" width="1120" height="630" alt="Bus nuevo VEJVICAR que se puede girar para verlo por todos sus lados" loading="lazy" decoding="async" draggable="false"><canvas aria-hidden="true"></canvas><i class="carga" aria-hidden="true"></i></div>
+  <div class="giro" id="giro" role="group" aria-label="Bus en 360 grados. Gíralo con las flechas del teclado." tabindex="0"><svg class="pista" viewBox="0 0 1000 170" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M40 34C70 112 265 150 500 150S930 112 960 34"/><path d="M20 62l18-32 30 20M980 62l-18-32-30 20"/></svg><img src="img/giro/g-07.webp" width="1120" height="630" alt="Bus nuevo VEJVICAR que se puede girar para verlo por todos sus lados" loading="lazy" decoding="async" draggable="false"><canvas aria-hidden="true"></canvas><i class="carga" aria-hidden="true"></i><span class="aviso" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 13.5V6.2a1.6 1.6 0 0 1 3.2 0v5l4.9 1.1a2.4 2.4 0 0 1 1.9 2.6l-.4 3.3a3.6 3.6 0 0 1-3.6 3.1h-2.6a4 4 0 0 1-3.2-1.6l-3.4-4.5a1.5 1.5 0 0 1 2.2-2z"/><path d="M5.5 3.2L3 5.7l2.5 2.5M15.8 3.2l2.5 2.5-2.5 2.5"/></svg><b class="raton">Arrastra para girar</b><b class="dedo">Gíralo con el dedo</b></span></div>
 </div></section>
 
 <section id="detalles" class="sec" data-led="EQUIPADO" aria-labelledby="t-de"><div class="wrap">
@@ -107,11 +116,18 @@
 </div></section>
 
 <section id="reparacion" class="sec" data-led="REPARACIÓN" aria-labelledby="t-re"><div class="wrap">
-  <div><h2 id="t-re">Reparamos tu bus por dentro y por fuera</h2><p class="lead">Hay arreglos de unas horas y trabajos generales de una a dos semanas. El precio se cotiza por trabajo.</p><a class="btn b" href="#cotizar" data-pick="rep">Cotizar una reparación</a></div>
-  <ul class="arreglos"><li><b>Carrocería</b><span>Estructura, planchas y puertas</span></li><li><b>Fibra de vidrio</b><span>Frontal, posterior, parachoques y estribos</span></li><li><b>Vidrios</b><span>Ventanas, templados y parabrisas</span></li><li><b>Pintura</b><span>Retoques y pintura general</span></li><li><b>Electricidad</b><span>Luces, cámara, radio y sensores</span></li><li><b>Interior</b><span>Piso, pasamanos y asientos</span></li></ul>
+  <div class="cab"><h2 id="t-re">¿Dónde está el golpe?</h2><p class="lead">Reparamos tu bus por dentro y por fuera. Toca la parte dañada y mira cómo sale del taller.</p></div>
+  <div class="go-bus" id="go-bus"><canvas id="go-cv" role="img" aria-label="Bus VEJVICAR. Toca una parte para marcar el daño, o usa los botones que siguen."></canvas><div id="go-pts" aria-hidden="true"><i></i><i></i><i></i><i></i></div><span class="go-eti" id="go-eti" aria-hidden="true"></span>
+    <div class="go-mando"><div class="go-lados" id="go-lados" role="group" aria-label="Lado del bus"><button type="button" aria-pressed="true">Adelante</button><button type="button" aria-pressed="false">Atrás</button></div><button class="btn a" type="button" id="go-reparar" disabled>Reparar</button></div></div>
+  <div class="go-pan">
+    <div class="go-tipos" id="go-tipos" role="group" aria-label="Qué hay que reparar"><button type="button" data-t="plancha" data-q="Estructura, planchas y puertas." aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 16V8a2 2 0 0 1 2-2h12.500a3.500 3.500 0 0 1 3.500 3.500V16zM3 11h18M9 6v5M15 6v5"/><circle cx="7.500" cy="17.500" r="1.700"/><circle cx="16.500" cy="17.500" r="1.700"/></svg><span>Carrocería</span></button><button type="button" data-t="fibra" data-q="Frontal, posterior, parachoques y estribos." aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8c6-2.500 12-2.500 18 0l-1.500 8c-5 1.800-10 1.800-15 0zM13 6.200l-2.500 4 3.500 2.300-2.500 4.800"/></svg><span>Fibra de vidrio</span></button><button type="button" data-t="vidrio" data-q="Ventanas, templados y parabrisas." aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2.500"/><path d="M12 11l-3-6M12 11l6-6M12 11l9 3M12 11l-1 8M12 11l-9 2"/></svg><span>Vidrios</span></button><button type="button" data-t="pintura" data-q="Retoques y pintura general." aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="13" height="5" rx="1.200"/><path d="M17 6.500h3V12h-9v3"/><rect x="9.500" y="15" width="3" height="6" rx="1"/></svg><span>Pintura</span></button><button type="button" data-t="luz" data-q="Luces, cámara, radio y sensores." aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 3L5 14h6l-1 7 8-11h-6z"/></svg><span>Electricidad</span></button><button type="button" data-t="interior" data-q="Piso, pasamanos y asientos." aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 4h3.500l1.500 9h5.500v4H8.500zM9 17v3M16.500 17v3"/></svg><span>Interior</span></button></div>
+    <p class="go-que" id="go-que" aria-live="polite">Hay arreglos de unas horas y trabajos generales de una a dos semanas. El precio se cotiza por trabajo.</p>
+    <ul class="go-lista" id="go-lista" aria-label="Lo que marcaste"></ul>
+    <div class="acc"><a class="btn a" href="#cotizar" id="go-cotizar">Cotizar la reparación</a></div>
+  </div>
 </div></section>
 
-<section id="preguntas" class="sec" data-led="PREGUNTAS" aria-labelledby="t-fa"><div class="wrap dos"><h2 id="t-fa">Preguntas frecuentes</h2><div><details><summary>¿Cuánto cuesta un bus?</summary><p>Depende del chasis y de los extras que pidas. Por eso no publicamos precios: escríbenos por WhatsApp y te cotizamos tu caso.</p></details><details><summary>¿Con qué chasis trabajan?</summary><p>Hyundai, Isuzu, Yutong, Foton, Mitsubishi e Hino. Si tienes otro chasis, escríbenos y lo vemos contigo.</p></details><details><summary>¿Puedo pedir los colores de mi empresa?</summary><p>Sí. Cada bus se pinta con los colores, las franjas y el nombre de tu empresa.</p></details><details><summary>¿Cuánto demora fabricar un bus?</summary><p>Alrededor de dos meses, desde que llega el chasis hasta la entrega.</p></details><details><summary>¿Cuánto demora una reparación?</summary><p>Depende del trabajo. Hay arreglos que salen en horas y trabajos generales que toman de una a dos semanas.</p></details></div></div></section>
+<section id="preguntas" class="sec" data-led="PREGUNTAS" aria-labelledby="t-fa"><div class="wrap dos"><h2 id="t-fa">Preguntas frecuentes</h2><div><details><summary>¿Cuánto cuesta un bus?</summary><p>Depende del chasis y de los extras que pidas. Por eso no publicamos precios: escríbenos por WhatsApp y te cotizamos tu caso.</p></details><details><summary>¿Con qué chasis trabajan?</summary><p>Hyundai, Isuzu, Yutong, Foton, Mitsubishi e Hino. Si tienes otro chasis, escríbenos y lo vemos contigo.</p></details><details><summary>¿Puedo pedir los colores de mi empresa?</summary><p>Sí. Cada bus se pinta con los colores, las franjas y el nombre de tu empresa.</p></details><details><summary>¿Cuánto demora fabricar un bus?</summary><p>Alrededor de dos meses, desde que llega el chasis hasta la entrega.</p></details><details><summary>¿Qué reparan?</summary><p>Carrocería: estructura, planchas y puertas. Fibra de vidrio: frontal, posterior, parachoques y estribos. Vidrios: ventanas, templados y parabrisas. Pintura: retoques y pintura general. Electricidad: luces, cámara, radio y sensores. Interior: piso, pasamanos y asientos.</p></details><details><summary>¿Cuánto demora una reparación?</summary><p>Depende del trabajo. Hay arreglos que salen en horas y trabajos generales que toman de una a dos semanas.</p></details></div></div></section>
 
 <section id="cotizar" class="sec osc" data-led="COTIZA YA" aria-labelledby="t-co"><div class="wrap dos">
   <div><h2 id="t-co">Cotiza tu bus por WhatsApp</h2><p class="lead">Marca lo que necesitas y el mensaje sale armado. Te respondemos con el precio de tu caso.</p></div>
@@ -126,10 +142,11 @@
 </div></section>
 </main>
 
+<a class="wsp" id="wsp" href="https://wa.me/51944265705" target="_blank" rel="noopener" aria-label="Escribir a VEJVICAR por WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.030-.967-.273-.099-.471-.148-.670.150-.197.297-.767.966-.940 1.164-.173.199-.347.223-.644.075-.297-.150-1.255-.463-2.390-1.475-.883-.788-1.480-1.761-1.653-2.059-.173-.297-.018-.458.130-.606.134-.133.298-.347.446-.520.149-.174.198-.298.298-.497.099-.198.050-.371-.025-.520-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.500-.669-.510-.173-.008-.371-.010-.570-.010-.198 0-.520.074-.792.372-.272.297-1.040 1.016-1.040 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.200 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.360.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.570-.347m-5.421 7.403h-.004a9.870 9.870 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.860 9.860 0 0 1-1.510-5.260c.001-5.450 4.436-9.884 9.888-9.884 2.640 0 5.122 1.030 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.450-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.050 0C5.495 0 .160 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.890-5.335 11.893-11.893a11.821 11.821 0 0 0-3.480-8.413Z"/></svg></a>
 <footer id="contacto"><div class="wrap">
   <div class="pie"><div><span class="logo" role="img" aria-label="VEJVICAR"></span><p>Fabricación, pintado y reparación de buses en Perú.</p></div><ul id="contact"></ul></div>
   <div class="legal"><span>© 2026 VEJVICAR. Los logos de chasis pertenecen a sus marcas.</span><a href="acceso/" rel="nofollow">Acceso</a></div>
 </div></footer>
-<script src="js/bus3d.js?v=10"></script><script src="js/pintor.js?v=10"></script><script src="js/pagina.js?v=17"></script><script src="js/recorrido.js?v=22"></script><script src="js/disenos.js?v=10"></script>
+<script src="js/bus3d.js?v=10"></script><script src="js/pintor.js?v=10"></script><script src="js/pagina.js?v=23"></script><script src="js/recorrido.js?v=22"></script><script src="js/disenos.js?v=12"></script><script src="js/compartir.js?v=4"></script><script src="js/reparar.js?v=3"></script>
 </body>
 </html>

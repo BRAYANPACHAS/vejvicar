@@ -80,15 +80,35 @@ $("bajar").addEventListener("click",function(){if(!P3)return;pinta(false);var o=
   c.forEach(function(h,i){q.fillStyle=h;q.beginPath();q.arc(1480+i*76,764,30,0,7);q.fill();q.strokeStyle="rgba(255,255,255,.5)";q.lineWidth=2;q.stroke()});
   o.toBlob(function(b){var a=document.createElement("a");a.href=URL.createObjectURL(b);a.download="bus-"+nombre().toLowerCase().replace(/[^a-z0-9áéíóúñ]+/g,"-")+".png";a.click();setTimeout(function(){URL.revokeObjectURL(a.href)},4000)})});
 function dice(h){for(var i=0;i<COL.length;i++)if(COL[i][1]===h)return COL[i][0].toLowerCase();return"código "+h}
-$("usar").addEventListener("click",function(){var n=emp.value.trim(),r=rut.value.trim();if(window.VEJ)VEJ.nota("diseno","Diseño «"+EST[e].n+"»: fondo "+dice(c[0])+", color 2 "+dice(c[1])+", color 3 "+dice(c[2])+" y letras "+dice(c[3])+(n?". Nombre: "+n:"")+(r?". Ruta: "+r:"")+(logo?". Tengo mi logo para enviar":"")+".")});
+$("usar").addEventListener("click",function(){var n=emp.value.trim(),r=rut.value.trim();if(!window.VEJ)return;VEJ.enlace(VEJ.bus.enlace());VEJ.nota("diseno","Diseño «"+EST[e].n+"»: fondo "+dice(c[0])+", color 2 "+dice(c[1])+", color 3 "+dice(c[2])+" y letras "+dice(c[3])+(n?". Nombre: "+n:"")+(r?". Ruta: "+r:"")+(logo?". Tengo mi logo para enviar":"")+".")});
 /* miniaturas: el bus recortado con cada estilo */
 function minis(foto,mas){var w=384,h=128,m=document.createElement("canvas"),q=m.getContext("2d"),i,d,k=0;m.width=w;m.height=h;q.drawImage(mas,0,0,w,h);d=q.getImageData(0,0,w,h);for(i=0;i<d.data.length;i+=4)d.data[i+3]=Math.max(d.data[i],d.data[i+1]);q.putImageData(d,0,0);
   (function una(){if(k>=EST.length)return;var E=EST[k],t=document.createElement("canvas"),y=t.getContext("2d"),z=thumbs[k].firstChild.getContext("2d");t.width=w;t.height=h;y.scale(w/W,h/H);dibuja(y,E,E.col,true);y.setTransform(1,0,0,1,0,0);y.globalCompositeOperation="destination-in";y.drawImage(m,0,0);
     z.clearRect(0,0,w,h);z.drawImage(foto,0,0,w,h);z.drawImage(t,0,0);k++;requestAnimationFrame(una)})()}
 marca();$("est-n").textContent=EST[0].n;
-var po=new IntersectionObserver(function(v){if(!v[0].isIntersecting)return;po.disconnect();var f=function(){pinta(false)};
-  P3=window.Pintor&&Pintor($("pintor"),"img/v3/bus-lado.webp","img/v3/bus-lado-mascara.png",function(a,m){$("lienzo").classList.add("ok");minis(a,m)});f();if(document.fonts)document.fonts.load("italic 900 100px Archivo").then(f);
-  if(!P3){var a=new Image(),m=new Image(),n=2;a.onload=m.onload=function(){if(!--n)minis(a,m)};a.src="img/v3/bus-lado.webp";m.src="img/v3/bus-lado-mascara.png";$("bajar").hidden=true}},{rootMargin:"700px 0px"});po.observe($("lienzo"));
+/* el pintor arranca al acercarse a la sección, o enseguida si alguien abrió un diseño compartido */
+var ini=false,cerca=false,BF=null,BM=null,letras=!document.fonts,cola=[];
+function avisa(){if(BF&&letras)cola.splice(0).forEach(function(f){f()})}
+function arranca(){if(ini)return;ini=true;function f(){pinta(false)}
+  function ya(a,m){BF=a;BM=m;if(P3)$("lienzo").classList.add("ok");if(cerca)minis(a,m);avisa()}
+  P3=window.Pintor&&Pintor($("pintor"),"img/v3/bus-lado.webp","img/v3/bus-lado-mascara.png",ya);f();
+  if(!P3){var a=new Image(),m=new Image(),n=2;a.onload=m.onload=function(){if(!--n)ya(a,m)};a.src="img/v3/bus-lado.webp";m.src="img/v3/bus-lado-mascara.png";$("bajar").hidden=true}
+  if(!letras){var l=function(){f();if(!letras){letras=true;avisa()}};document.fonts.load("italic 900 100px Archivo").then(l,l);setTimeout(function(){if(!letras)l()},2500)}}
+/* dibuja en otro lienzo el bus tal como está pintado; sin WebGL, el diseño va plano y la foto le pone las sombras */
+function foto(q,X,Y,An,Al){pinta(false);if(P3)return P3.foto(q,X,Y,An,Al);
+  var t=document.createElement("canvas"),y=t.getContext("2d"),i,m;t.width=W;t.height=H;y.drawImage(BM,0,0,W,H);m=y.getImageData(0,0,W,H);for(i=0;i<m.data.length;i+=4)m.data[i+3]=Math.max(m.data[i],m.data[i+1]);y.putImageData(m,0,0);
+  y.globalCompositeOperation="source-in";y.drawImage(off,0,0);y.globalCompositeOperation="multiply";y.drawImage(BF,0,0);q.drawImage(t,X,Y,An,Al)}
+/* cada diseño tiene su enlace: ?e=estilo&c=los cuatro colores&n=nombre&r=ruta */
+function slug(E){return E.n.toLowerCase().replace(/ /g,"-")}
+function cod(s){return encodeURIComponent(s).replace(/[!'()*]/g,function(k){return"%"+k.charCodeAt(0).toString(16).toUpperCase()})}
+function limpia(s,n){return(s||"").replace(/[^\p{L}\p{N} .,&'’·()+-]/gu," ").replace(/ {2,}/g," ").trim().slice(0,n)}
+if(window.VEJ)VEJ.bus={foto:foto,
+ datos:function(){return{estilo:EST[e].n,c:c.slice(),emp:emp.value.trim(),rut:rut.value.trim(),logo:!!logo,tocado:uso}},
+ enlace:function(){var n=emp.value.trim(),r=rut.value.trim(),u=location.protocol==="file:"?document.querySelector("link[rel=canonical]").href:location.origin+location.pathname.replace(/index\.html$/,"");return u+"?e="+slug(EST[e])+"&c="+c.map(function(h){return h.slice(1)}).join(".")+(n?"&n="+cod(n):"")+(r?"&r="+cod(r):"")},
+ leer:function(u){var q=new URLSearchParams(u),i=EST.map(slug).indexOf(q.get("e")),k=(q.get("c")||"").toLowerCase().split(".");return i<0||k.length!==4||!k.every(function(h){return/^[0-9a-f]{6}$/.test(h)})?null:{i:i,c:k.map(function(h){return"#"+h}),emp:limpia(q.get("n"),26),rut:limpia(q.get("r"),60)}},
+ poner:function(v){uso=true;e=v.i;c=v.c.slice();emp.value=v.emp;rut.value=v.rut;$("est-n").textContent=EST[e].n;marca();pinta(false)},
+ listo:function(){return!!BF},cuando:function(f){cola.push(f);arranca();avisa()}};
+var po=new IntersectionObserver(function(v){if(!v[0].isIntersecting)return;po.disconnect();cerca=true;if(BF)minis(BF,BM);arranca()},{rootMargin:"700px 0px"});po.observe($("lienzo"));
 /* mientras nadie lo toca, va mostrando los estilos */
 var pv=false;new IntersectionObserver(function(v){pv=v[0].isIntersecting},{threshold:.6}).observe($("lienzo"));
 if(!rm)setInterval(function(){if(pv&&!uso&&P3&&!document.hidden)estilo(e+1,false)},3000);
