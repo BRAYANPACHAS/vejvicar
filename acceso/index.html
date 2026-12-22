@@ -319,8 +319,9 @@ form.addEventListener("submit",function(e){e.preventDefault();
 
 /* ---------- después de entrar ---------- */
 function onUser(fu){
+  if(saliendo)return;
   if(!fu){perfil=null;master=null;master0=null;cache={};window.VJ_PERFIL=null;stopUsers();booted=true;busy(false);route();return}
-  if(idle()){auth.signOut();return}
+  if(idle()){out();return}
   fs.collection("usuarios").doc(fu.uid).get().then(function(d){
     var x=d.exists&&d.data();
     if(!x||x.activo===false){var e=new Error("sin acceso");e.code="sin-acceso";throw e}
@@ -333,6 +334,8 @@ function onUser(fu){
     route();loadPkg().catch(function(){});
   }).catch(function(err){
     var c=(err&&err.code)||"";busy(false);booted=true;perfil=null;master=null;master0=null;
+    /* a quien se le quitó el acceso también se le borra lo guardado en este navegador */
+    if(c==="sin-acceso"||c==="permission-denied"){saliendo=true;auth.signOut().catch(function(){}).then(limpiar).then(function(){recarga("Este usuario no tiene acceso. Habla con el administrador.")});return}
     auth.signOut().finally(function(){
       say(c==="sin-acceso"||c==="permission-denied"?"Este usuario no tiene acceso. Habla con el administrador.":
           c==="llave"?"El acceso todavía no está listo. Habla con el administrador.":
@@ -387,6 +390,7 @@ var asked=false;
 function pendiente(){try{var w=frame&&frame.contentWindow;return w&&w.VJ_pendiente?String(w.VJ_pendiente()||""):""}catch(e){return""}}
 function leaveOk(){var t=pendiente();if(!t)return true;if(confirm(t+"\n\n¿Salir igual? Lo que no se guardó se perderá.")){asked=true;return true}return false}
 function route(){
+  if(saliendo)return;
   var h=location.hash.slice(1);
   if(frame&&perfil&&master&&h!==frame.dataset.app&&!asked&&!leaveOk()){   // botón atrás del celular con algo sin terminar: se queda
     var a=frame.dataset.app;history.forward();setTimeout(function(){if(frame&&frame.dataset.app===a&&location.hash!=="#"+a)location.replace("#"+a)},400);return}
@@ -403,7 +407,24 @@ function route(){
   else if(h==="clave")showGate("clave");
   else{if(h!=="elegir")location.replace("#elegir");paintPick();showGate("pick")}
 }
-function out(){if(auth)auth.signOut();try{sessionStorage.removeItem(TKEY)}catch(e){}history.replaceState(null,"",location.pathname);msg.textContent=""}
+/* salir: además de cerrar la sesión se borra la copia de los datos que queda en este navegador (sueldos, DNI, contratos).
+   Antes se espera a que suba lo pendiente. Si no hay internet y algo no subió, NO se borra: se sube la próxima vez que esa persona entre */
+var saliendo=false,SKEY="vj.m";
+function limpiar(){return !fs||!fs.terminate?Promise.resolve():fs.terminate().then(function(){return fs.clearPersistence()}).catch(function(){})}
+function subido(){return !fs||!fs.waitForPendingWrites?Promise.resolve(false):new Promise(function(r){
+  setTimeout(function(){fs.waitForPendingWrites().then(function(){r(true)},function(){r(false)})},400);setTimeout(function(){r(false)},6000)})}
+function recarga(t){try{t?sessionStorage.setItem(SKEY,t):sessionStorage.removeItem(SKEY)}catch(e){}location.replace(location.pathname+location.search)}
+function out(){
+  if(saliendo||!auth)return;saliendo=true;asked=true;
+  $("apptitle").textContent="Cerrando…";app.style.pointerEvents="none";
+  subido().then(function(ok){
+    try{sessionStorage.removeItem(TKEY)}catch(e){}
+    if(frame){frame.remove();frame=null}
+    stopUsers();
+    return auth.signOut().catch(function(){}).then(function(){return ok?limpiar():null}).then(function(){
+      recarga(ok?"":"Saliste, pero puede que falten cambios por subir (no había internet). Entra otra vez con tu usuario en este equipo para que se suban.")})
+  });
+}
 document.addEventListener("click",function(e){
   var o=e.target.closest("[data-open]");if(o){location.hash=o.getAttribute("data-open");return}
   var t=e.target.closest("[data-to]");if(t){if(leaveOk())location.hash=t.getAttribute("data-to");return}
@@ -490,6 +511,7 @@ fb.initializeApp(cfg);auth=fb.auth();fs=fb.firestore();
 fs.enablePersistence({synchronizeTabs:true}).catch(function(){});
 auth.setPersistence(fb.auth.Auth.Persistence.SESSION).catch(function(){});
 route();
+try{var aviso0=sessionStorage.getItem(SKEY);if(aviso0){sessionStorage.removeItem(SKEY);setTimeout(function(){if(!perfil)say(aviso0,false)},900)}}catch(e){}
 auth.onAuthStateChanged(onUser);
 })();
 </script>
