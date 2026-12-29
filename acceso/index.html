@@ -106,6 +106,13 @@ p{margin:0}
 .chk input{width:20px;height:20px;accent-color:var(--navy);margin:0}
 .chk:has(input:checked){border-color:var(--navy);background:var(--mist)}
 .note{color:var(--muted);font-size:.92rem}
+.paso{display:grid;gap:12px;padding:18px 0;border-top:1px solid var(--line)}
+.paso h3{margin:0;font-size:1.08rem;font-weight:700}
+.btn.bad{background:var(--bad);box-shadow:none}.btn.bad:hover{background:#8f1d17}
+.rec{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;align-items:center;min-height:48px;margin:-6px 0 -4px;cursor:pointer}
+.rec input{width:24px;height:24px;margin:0;accent-color:var(--navy);cursor:pointer}
+.rec b{font-weight:650}
+.rec span{grid-column:2;color:var(--muted);font-size:.9rem;line-height:1.4}
 
 /* ---------- dentro de una app ---------- */
 .app{position:fixed;top:0;left:0;right:0;height:100vh;height:100dvh;height:var(--appH,100dvh);display:grid;grid-template-rows:auto 1fr;background:var(--paper);padding-bottom:env(safe-area-inset-bottom)}
@@ -141,6 +148,7 @@ p{margin:0}
           </button>
         </div>
       </div>
+      <label class="rec" for="rec"><input id="rec" type="checkbox" aria-describedby="rec-h"><b>Recordarme en este equipo</b><span id="rec-h">Entras sin escribir la contraseña. No lo marques en una computadora compartida.</span></label>
       <p class="msg" id="msg" role="alert" aria-live="assertive"></p>
       <button class="btn" id="go" type="submit">Entrar</button>
     </form>
@@ -183,6 +191,33 @@ p{margin:0}
         <button class="lnk" type="button" id="ecancel" style="justify-self:center">Cancelar</button>
         <p class="note">El acceso a los datos cambia al instante. Las secciones que ve en la pantalla de inicio cambian la próxima vez que entre.</p>
       </form>
+      <form class="sub" id="segu" hidden novalidate autocomplete="off" aria-labelledby="sg-t">
+        <h2 id="sg-t" tabindex="-1">Seguridad</h2>
+        <p class="msg" id="sgmsg" role="status" aria-live="polite"></p>
+        <div class="paso">
+          <h3>Cerrar su sesión</h3>
+          <p class="note" id="sg-c">Lo saca de todos sus celulares y computadoras, y borra los datos guardados ahí. Puede volver a entrar con su contraseña.</p>
+          <button class="btn" type="button" id="sgcerrar">Cerrar su sesión</button>
+        </div>
+        <div class="paso" id="sg-clave">
+          <h3>Ponerle una contraseña nueva</h3>
+          <p class="note">Úsalo si perdió el celular, si alguien más sabe su contraseña o si la olvidó. También cierra su sesión en todos sus equipos.</p>
+          <p class="note" id="sg-robot" hidden><b>Atención:</b> parece que este usuario lo usa un programa (copia diaria o puente de asistencia). Si le cambias la contraseña, ese programa dejará de funcionar hasta que lo configures de nuevo.</p>
+          <div class="field">
+            <label for="sp">Contraseña nueva</label>
+            <div class="box pw"><input id="sp" type="password" autocomplete="new-password" maxlength="200" aria-describedby="sp-h">
+              <button class="eye" type="button" data-eye="sp" aria-pressed="false" aria-label="Mostrar contraseña"><svg class="on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.4 10.4 0 0 1 12 5c6.4 0 10 7 10 7a17 17 0 0 1-3.2 4.1M6.6 6.6A17.4 17.4 0 0 0 2 12s3.6 7 10 7a9.8 9.8 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg></button></div>
+            <p class="hint" id="sp-h">Mínimo 10 caracteres. Entrégasela en persona.</p>
+          </div>
+          <button class="btn" type="submit" id="sgclave">Guardar contraseña nueva</button>
+        </div>
+        <div class="paso" id="sg-quitar">
+          <h3>Quitarle el acceso</h3>
+          <p class="note">Si ya no trabaja con ustedes. No podrá entrar hasta que le devuelvas el acceso.</p>
+          <button class="btn bad" type="button" id="sgquitar">Quitar acceso</button>
+        </div>
+        <button class="lnk" type="button" id="sgcancel" style="justify-self:center">Volver a la lista</button>
+      </form>
       <form class="sub" id="alta" novalidate autocomplete="off">
         <h2>Nuevo usuario</h2>
         <div class="field">
@@ -215,7 +250,7 @@ p{margin:0}
         </fieldset>
         <p class="msg" id="amsg" role="status" aria-live="polite"></p>
         <button class="btn" id="ago" type="submit">Crear usuario</button>
-        <p class="note">Si alguien olvida su contraseña, quítale el acceso y créale un usuario con otro nombre.</p>
+        <p class="note">Si alguien olvida su contraseña, toca <b>Seguridad</b> junto a su nombre y ponle una nueva.</p>
       </form>
       <button class="lnk" type="button" data-to="elegir" style="justify-self:center">Volver</button>
     </section>
@@ -251,7 +286,7 @@ p{margin:0}
 "use strict";
 var $=function(i){return document.getElementById(i)};
 var all=function(s){return [].slice.call(document.querySelectorAll(s))};
-var DOM="acceso.vejvicar.com.pe",TKEY="vj.t",FKEY="vj.f",IDLE=12*36e5;
+var DOM="acceso.vejvicar.com.pe",TKEY="vj.t",FKEY="vj.f",IDLE=12*36e5,RKEY="vj.r",CKEY="vj.c",LKEY="vj.l",IDLER=30*24*36e5;
 var NAMES={taller:"Taller",almacen:"Almacén",admin:"Administración"};
 var ROLES={admin:"Administrador",personal:"Registra y cambia datos",lectura:"Solo mira",pedidos:"Solo pedidos al Almacén"};
 var ICONS={
@@ -282,8 +317,15 @@ function gunzip(u){
   return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).text()}
 
 /* ---------- tiempo sin uso ---------- */
-function stamp(){try{sessionStorage.setItem(TKEY,String(Date.now()))}catch(e){}}
-function idle(){try{var t=+sessionStorage.getItem(TKEY);return t&&Date.now()-t>IDLE}catch(e){return false}}
+/* normal: la sesión vive en la pestaña y vence a las 12 h sin uso.
+   "Recordarme en este equipo": vive en el navegador y vence a los 30 días sin uso. La contraseña no se guarda nunca.
+   RKEY (navegador) = este equipo recuerda · CKEY (pestaña) = en esta pestaña se entró sin recordar */
+function recuerda(){try{return localStorage.getItem(RKEY)==="1"&&!sessionStorage.getItem(CKEY)}catch(e){return false}}
+function modo(si){try{if(si){localStorage.setItem(RKEY,"1");sessionStorage.removeItem(CKEY)}else{localStorage.removeItem(RKEY);localStorage.removeItem(TKEY);sessionStorage.setItem(CKEY,"1")}}catch(e){}}
+function olvida(){try{localStorage.removeItem(RKEY);localStorage.removeItem(TKEY);sessionStorage.removeItem(CKEY);sessionStorage.removeItem(TKEY)}catch(e){}}
+function stamp(){try{var t=String(Date.now());sessionStorage.setItem(TKEY,t);if(recuerda())localStorage.setItem(TKEY,t)}catch(e){}}
+/* sin marca de tiempo = sesión que quedó a medio cerrar: también se cierra */
+function idle(){try{var r=recuerda(),t=+(r?localStorage:sessionStorage).getItem(TKEY);return !t||Date.now()-t>(r?IDLER:IDLE)}catch(e){return false}}
 
 /* ---------- freno a intentos seguidos ---------- */
 function fails(){try{return JSON.parse(localStorage.getItem(FKEY))||{n:0,u:0}}catch(e){return{n:0,u:0}}}
@@ -302,6 +344,10 @@ function busy(on){working=on;go.disabled=on;go.innerHTML=on?'<span class="spin" 
 function wait(){var f=fails(),s=Math.ceil((f.u-Date.now())/1e3);if(s>0){say("Demasiados intentos. Espera "+s+" s.",false);go.disabled=true;
   clearTimeout(waitT);waitT=setTimeout(wait,1000);return true}waitT=0;if(!working)go.disabled=false;if(/^Demasiados intentos\. Espera/.test(msg.textContent))msg.textContent="";return false}
 
+/* cuando el administrador pone una contraseña nueva se crea otra cuenta interna para el mismo usuario (juan -> juan+2).
+   accesos/<usuario> dice cuál es la vigente. Si no se puede leer, se usa la original */
+function cuenta(user){return fs.collection("accesos").doc(user).get({source:"server"}).then(function(d){var n=d.exists?+d.data().n||0:0;return n>1?user+"+"+n:user},function(){return user})}
+
 form.addEventListener("submit",function(e){e.preventDefault();
   if(go.disabled||wait())return;
   if(!auth){say(cfg?"No se pudo conectar. Revisa tu internet y recarga la página.":"El acceso todavía no está listo.",false);return}
@@ -309,7 +355,8 @@ form.addEventListener("submit",function(e){e.preventDefault();
   if(!user||!pass){say(!user?"Escribe tu usuario.":"Escribe tu contraseña.",false);(!user?u:p).focus();return}
   if(!okName(user)){failed();say("Usuario o contraseña incorrectos.",true);return}
   busy(true);say("",false);
-  auth.signInWithEmailAndPassword(email(user),pass).then(function(){cleared();p.value="";stamp()})
+  var rec=$("rec").checked,P=fb.auth.Auth.Persistence;modo(rec);stamp();
+  auth.setPersistence(rec?P.LOCAL:P.SESSION).then(function(){return cuenta(user)}).then(function(c){return auth.signInWithEmailAndPassword(email(c),pass)}).then(function(){cleared();p.value="";stamp()})
   .catch(function(err){busy(false);var c=(err&&err.code)||"";
     if(/invalid-credential|wrong-password|user-not-found|invalid-email|invalid-login|user-disabled/.test(c)){failed();p.value="";say("Usuario o contraseña incorrectos.",true);if(!wait())p.focus()}
     else if(c==="auth/too-many-requests")say("Demasiados intentos. Espera unos minutos.",false);
@@ -318,25 +365,49 @@ form.addEventListener("submit",function(e){e.preventDefault();
 });
 
 /* ---------- después de entrar ---------- */
+/* ¿el administrador cerró las sesiones después de que se entró en este equipo? (las reglas de Firebase comprueban lo mismo) */
+function cerrada(fu,x){var c=x&&x.cierre;c=c&&c.toMillis?c.toMillis():+c||0;if(!c)return Promise.resolve(false);
+  return fu.getIdTokenResult().then(function(r){return Date.parse(r.authTime)<=c},function(){return false})}
+function motivo(x){return x&&x.camb?"El administrador cambió tu contraseña. Entra con la nueva.":"Este usuario no tiene acceso. Habla con el administrador."}
+var CERRO="El administrador cerró tu sesión. Vuelve a entrar.";
+/* sacar a alguien de este equipo: cierra y borra lo guardado. LKEY queda puesta hasta que el borrado se logre (otra pestaña abierta lo impide) */
+function expulsar(t){if(saliendo)return;saliendo=true;asked=true;vigila();olvida();try{localStorage.setItem(LKEY,"1")}catch(e){}
+  if(frame){frame.remove();frame=null}stopUsers();
+  auth.signOut().catch(function(){}).then(limpiar).then(function(){recarga(t)})}
+var vigOff=null;
+function vigila(fu){if(vigOff){vigOff();vigOff=null}if(!fu)return;
+  vigOff=fs.collection("usuarios").doc(fu.uid).onSnapshot({includeMetadataChanges:true},function(d){
+    if(d.metadata.fromCache||d.metadata.hasPendingWrites||saliendo)return;var x=d.exists&&d.data();
+    if(!x||x.activo===false){expulsar(motivo(x));return}
+    cerrada(fu,x).then(function(si){if(si)expulsar(CERRO)})},function(){})}
+
+var reT=0;
 function onUser(fu){
-  if(saliendo)return;
-  if(!fu){perfil=null;master=null;master0=null;cache={};window.VJ_PERFIL=null;stopUsers();booted=true;busy(false);route();return}
+  if(saliendo)return;clearTimeout(reT);
+  var borrar=false;try{borrar=!fu&&perfil&&localStorage.getItem(LKEY)}catch(e){}
+  if(borrar){saliendo=true;asked=true;if(frame){frame.remove();frame=null}recarga(CERRO);return}   // lo sacaron en otra pestaña
+  if(!fu){vigila();perfil=null;master=null;master0=null;cache={};window.VJ_PERFIL=null;stopUsers();booted=true;busy(false);route();return}
   if(idle()){out();return}
   fs.collection("usuarios").doc(fu.uid).get().then(function(d){
     var x=d.exists&&d.data();
-    if(!x||x.activo===false){var e=new Error("sin acceso");e.code="sin-acceso";throw e}
+    if(!x||x.activo===false){var e=new Error("sin acceso");e.code="sin-acceso";e.txt=motivo(x);throw e}
+    return cerrada(fu,x).then(function(si){if(si){var e=new Error("cerrada");e.code="sin-acceso";e.txt=CERRO;throw e}return x});
+  }).then(function(x){
     perfil={uid:fu.uid,u:x.u||fu.email.split("@")[0],rol:x.rol||"personal",apps:x.apps||{}};
     return fs.collection("privado").doc("llave").get();
   }).then(function(k){
     if(!k.exists||!k.data().k){var e=new Error("llave");e.code="llave";throw e}
     master=unb64(k.data().k);master0=k.data().k0?unb64(k.data().k0):null;window.VJ_PERFIL=perfil;stamp();booted=true;busy(false);
     if(!/^#(taller|almacen|admin|usuarios|clave|elegir)$/.test(location.hash))location.replace("#elegir");
-    route();loadPkg().catch(function(){});
+    route();vigila(fu);loadPkg().catch(function(){});
   }).catch(function(err){
     var c=(err&&err.code)||"";busy(false);booted=true;perfil=null;master=null;master0=null;
     /* a quien se le quitó el acceso también se le borra lo guardado en este navegador */
-    if(c==="sin-acceso"||c==="permission-denied"){saliendo=true;auth.signOut().catch(function(){}).then(limpiar).then(function(){recarga("Este usuario no tiene acceso. Habla con el administrador.")});return}
-    auth.signOut().finally(function(){
+    if(c==="sin-acceso"||c==="permission-denied"){expulsar(err.txt||motivo());return}
+    /* equipo recordado y sin internet: no se pierde el ingreso, se vuelve a intentar solo */
+    if(c!=="llave"&&recuerda()){say("No hay conexión. Se volverá a intentar en unos segundos.",false);
+      reT=setTimeout(function(){if(auth.currentUser&&!perfil){say("",false);onUser(auth.currentUser)}},5000);return}
+    olvida();auth.signOut().finally(function(){
       say(c==="sin-acceso"||c==="permission-denied"?"Este usuario no tiene acceso. Habla con el administrador.":
           c==="llave"?"El acceso todavía no está listo. Habla con el administrador.":
           "No se pudo conectar. Revisa tu internet e inténtalo otra vez.",false)});
@@ -418,7 +489,7 @@ function out(){
   if(saliendo||!auth)return;saliendo=true;asked=true;
   $("apptitle").textContent="Cerrando…";app.style.pointerEvents="none";
   subido().then(function(ok){
-    try{sessionStorage.removeItem(TKEY)}catch(e){}
+    olvida();
     if(frame){frame.remove();frame=null}
     stopUsers();
     return auth.signOut().catch(function(){}).then(function(){return ok?limpiar():null}).then(function(){
@@ -436,22 +507,20 @@ window.addEventListener("beforeunload",function(e){if(pendiente()){e.preventDefa
 document.addEventListener("visibilitychange",function(){if(!document.hidden&&perfil&&idle())out()});
 
 /* ---------- usuarios (solo administrador) ---------- */
-function stopUsers(){if(usersOff){usersOff();usersOff=null}var ef=$("editu");if(ef)ef.hidden=true}
+function stopUsers(){if(usersOff){usersOff();usersOff=null}["editu","segu"].forEach(function(i){var f=$(i);if(f)f.hidden=true})}
 function watchUsers(){
   if(usersOff)return;
   usersOff=fs.collection("usuarios").onSnapshot(function(q){
-    var l=q.docs.map(function(d){var x=d.data();x.id=d.id;return x}).sort(function(a,b){return String(a.u).localeCompare(String(b.u))});ulistData=l;
+    var l=q.docs.map(function(d){var x=d.data();x.id=d.id;return x}).filter(function(x){return !x.camb}).sort(function(a,b){return String(a.u).localeCompare(String(b.u))});ulistData=l;
     $("ulist").innerHTML=l.length?l.map(function(x){
       var apps=x.rol==="admin"?"Todas las secciones":x.rol==="pedidos"?"arma pedidos y ve cuándo están listos":["taller","almacen","admin"].filter(function(a){return x.apps&&x.apps[a]}).map(function(a){return NAMES[a]}).join(", ").replace(/, ([^,]*)$/," y $1")||"Ninguna sección";
       var me=x.id===perfil.uid,off=x.activo===false;
       return '<li class="'+(off?"off":"")+'"><div class="nm"><b>'+esc(x.u)+(me?" (tú)":"")+'</b><span>'+(off?"Sin acceso":esc(ROLES[x.rol]||x.rol)+" · "+apps)+'</span></div>'+
-        (me?"":(off?"":'<button class="sm" type="button" data-edit="'+esc(x.id)+'">Editar</button>')+'<button class="sm'+(off?"":" bad")+'" type="button" data-tog="'+esc(x.id)+'" data-on="'+(off?1:0)+'" data-n="'+esc(x.u)+'">'+(off?"Devolver acceso":"Quitar acceso")+'</button>')+'</li>'}).join(""):'<li class="empty">Aún no hay usuarios.</li>';
+        (off?'<button class="sm" type="button" data-tog="'+esc(x.id)+'">Devolver acceso</button>':(me?"":'<button class="sm" type="button" data-edit="'+esc(x.id)+'">Editar</button>')+'<button class="sm" type="button" data-seg="'+esc(x.id)+'">Seguridad</button>')+'</li>'}).join(""):'<li class="empty">Aún no hay usuarios.</li>';
   },function(){$("ulist").innerHTML='<li class="empty">No se pudo cargar la lista. Revisa tu internet.</li>'});
 }
-$("ulist").addEventListener("click",function(e){var ed=e.target.closest("[data-edit]");if(ed){editUser(ed.getAttribute("data-edit"));return}var b=e.target.closest("[data-tog]");if(!b)return;
-  var on=b.getAttribute("data-on")==="1",n=b.getAttribute("data-n");
-  if(!on&&!confirm("¿Quitar el acceso a "+n+"? Ya no podrá entrar ni ver datos."))return;
-  b.disabled=true;fs.collection("usuarios").doc(b.getAttribute("data-tog")).update({activo:on}).catch(function(){b.disabled=false;alert("No se pudo cambiar. Revisa tu internet.")})});
+$("ulist").addEventListener("click",function(e){var ed=e.target.closest("[data-edit]");if(ed){editUser(ed.getAttribute("data-edit"));return}var sg=e.target.closest("[data-seg]");if(sg){abreSeg(sg.getAttribute("data-seg"));return}var b=e.target.closest("[data-tog]");if(!b)return;
+  b.disabled=true;fs.collection("usuarios").doc(b.getAttribute("data-tog")).update({activo:true}).catch(function(){b.disabled=false;alert("No se pudo cambiar. Revisa tu internet.")})});
 
 /* editar el permiso y las secciones de un usuario ya creado */
 var ulistData=[],editId=null,editu=$("editu"),emsg=$("emsg"),ego=$("ego");
@@ -459,7 +528,7 @@ function esay(t,ok){emsg.textContent=t;emsg.className="msg"+(ok?" ok":"")}
 function editUser(id){var x=ulistData.filter(function(y){return y.id===id})[0];if(!x)return;editId=id;
   $("eu-t").textContent="Editar a "+x.u;$("er").value=ROLES[x.rol]?x.rol:"personal";
   $("ea-taller").checked=!!(x.apps&&x.apps.taller);$("ea-almacen").checked=!!(x.apps&&x.apps.almacen);$("ea-admin").checked=!!(x.apps&&x.apps.admin);
-  rolE();esay("");editu.hidden=false;editu.scrollIntoView({block:"start"});$("eu-t").focus({preventScroll:true})}
+  segu.hidden=true;rolE();esay("");editu.hidden=false;editu.scrollIntoView({block:"start"});$("eu-t").focus({preventScroll:true})}
 $("ecancel").addEventListener("click",function(){editu.hidden=true;editId=null});
 function rolSec(sel,chk){var fsx=$(chk).closest("fieldset");function f(){fsx.hidden=$(sel).value==="pedidos"}$(sel).addEventListener("change",f);f();return f}
 var rolE=rolSec("er","ea-taller"),rolN=rolSec("nr","na-taller");
@@ -470,6 +539,49 @@ editu.addEventListener("submit",function(e){e.preventDefault();if(ego.disabled||
   fs.collection("usuarios").doc(editId).update({rol:rol,apps:apps}).then(function(){esay("Listo: cambios guardados.",true);setTimeout(function(){editu.hidden=true;editId=null},1500)})
   .catch(function(){esay("No se pudo guardar. Revisa tu internet.")}).finally(function(){ego.disabled=false});
 });
+
+/* seguridad de un usuario: cerrar sus sesiones, ponerle otra contraseña o quitarle el acceso */
+var segu=$("segu"),segId=null,sgmsg=$("sgmsg"),sgb=[$("sgcerrar"),$("sgclave"),$("sgquitar")];
+function sgsay(t,ok){sgmsg.textContent=t;sgmsg.className="msg"+(ok?" ok":"");if(t)sgmsg.scrollIntoView({block:"center"})}
+function sgbusy(on){sgb.forEach(function(b){b.disabled=on})}
+function segX(){return ulistData.filter(function(y){return y.id===segId})[0]}
+function ahora(){return fb.firestore.FieldValue.serverTimestamp()}
+function abreSeg(id){segId=id;var x=segX();if(!x)return;var me=id===perfil.uid;
+  $("sg-t").textContent=me?"Tu seguridad":"Seguridad de "+x.u;$("sg-clave").hidden=$("sg-quitar").hidden=me;
+  $("sg-c").textContent=me?"Cierra tu sesión en todos tus equipos, también en este, y borra los datos guardados ahí. Si perdiste tu celular, cambia antes tu contraseña en «Cambiar mi contraseña».":"Lo saca de todos sus celulares y computadoras, y borra los datos guardados ahí. Puede volver a entrar con su contraseña.";
+  $("sgcerrar").textContent=me?"Cerrar mi sesión":"Cerrar su sesión";
+  $("sg-robot").hidden=!/copia|puente|hik/.test(x.u);$("sp").value="";editu.hidden=true;sgsay("");sgbusy(false);segu.hidden=false;segu.scrollIntoView({block:"start"});$("sg-t").focus({preventScroll:true})}
+$("sgcancel").addEventListener("click",function(){segu.hidden=true;segId=null;$("t-users").scrollIntoView({block:"start"})});
+$("sgcerrar").addEventListener("click",function(){var x=segX();if(!x)return;var me=x.id===perfil.uid;
+  if(!confirm(me?"¿Cerrar tu sesión en todos tus equipos? Aquí también tendrás que volver a entrar.":"¿Cerrar la sesión de "+x.u+" en todos sus equipos? Si estaba registrando algo, se perderá."))return;
+  sgbusy(true);sgsay("");
+  fs.collection("usuarios").doc(x.id).update({cierre:ahora()}).then(function(){sgsay("Listo: se cerró la sesión de "+x.u+". Los equipos sin internet se cierran al conectarse.",true)})
+  .catch(function(){sgsay("No se pudo cerrar. Revisa tu internet.")}).finally(function(){sgbusy(false)})});
+$("sgquitar").addEventListener("click",function(){var x=segX();if(!x||x.id===perfil.uid)return;
+  if(!confirm("¿Quitar el acceso a "+x.u+"? Ya no podrá entrar ni ver datos."))return;
+  sgbusy(true);sgsay("");
+  fs.collection("usuarios").doc(x.id).update({activo:false,cierre:ahora()}).then(function(){segu.hidden=true;segId=null;$("t-users").scrollIntoView({block:"start"})})
+  .catch(function(){sgsay("No se pudo cambiar. Revisa tu internet.")}).finally(function(){sgbusy(false)})});
+/* desde la web no se puede cambiar la contraseña de otra cuenta (Firebase lo exige con servidor propio):
+   se crea la cuenta siguiente (juan+2, juan+3…) con los mismos permisos y la anterior queda cerrada, todo en un solo paso */
+function creaCuenta(a,u,n,pw){return a.createUserWithEmailAndPassword(email(u+"+"+n),pw).then(function(c){return{uid:c.user.uid,n:n}},function(err){
+  if(err&&err.code==="auth/email-already-in-use"&&n<60)return creaCuenta(a,u,n+1,pw);throw err})}
+segu.addEventListener("submit",function(e){e.preventDefault();var x=segX(),pw=$("sp").value;if(!x||x.id===perfil.uid||$("sgclave").disabled)return;
+  if(pw.length<10){sgsay("La contraseña debe tener al menos 10 caracteres.");$("sp").focus();return}
+  if(!confirm("¿Cambiar la contraseña de "+x.u+"? La anterior dejará de servir y se cerrará su sesión en todos sus equipos."))return;
+  sgbusy(true);sgsay("");
+  var sec=fb.apps.filter(function(a){return a.name==="alta"})[0]||fb.initializeApp(cfg,"alta"),paso="cuenta";
+  sec.auth().setPersistence(fb.auth.Auth.Persistence.NONE).then(function(){return creaCuenta(sec.auth(),x.u,(+x.n||1)+1,pw)})
+  .then(function(c){paso="datos";return sec.auth().signOut().then(function(){
+    var b=fs.batch(),us=fs.collection("usuarios");
+    b.set(us.doc(c.uid),{u:x.u,rol:x.rol||"personal",apps:x.apps||{},activo:true,n:c.n,d:x.d||Date.now(),por:x.por||"",cd:Date.now(),cpor:perfil.u});
+    b.update(us.doc(x.id),{activo:false,camb:true,cierre:ahora()});
+    b.set(fs.collection("accesos").doc(x.u),{n:c.n});
+    return b.commit().then(function(){segId=c.uid})})})
+  .then(function(){$("sp").value="";sgsay("Listo: "+x.u+" ya puede entrar con la contraseña nueva. La anterior no sirve más.",true)})
+  .catch(function(err){var c=(err&&err.code)||"";
+    sgsay(c==="auth/weak-password"?"Esa contraseña es muy débil. Usa una más larga.":paso==="datos"&&c==="permission-denied"?"No se cambió nada: falta publicar las reglas nuevas en Firebase.":"No se pudo cambiar. Su contraseña anterior sigue igual. Revisa tu internet e inténtalo otra vez.")})
+  .finally(function(){sgbusy(false)})});
 
 var alta=$("alta"),amsg=$("amsg"),ago=$("ago");
 function asay(t,ok){amsg.textContent=t;amsg.className="msg"+(ok?" ok":"")}
@@ -508,11 +620,16 @@ clave.addEventListener("submit",function(e){e.preventDefault();if(cgo.disabled)r
 if(!subtle||!window.TextEncoder){showGate("login");say("Este navegador no puede abrir el acceso. Actualízalo o usa Chrome o Safari.",false);return}
 if(!cfg||!fb){booted=true;showGate("login");say(cfg?"No se pudo conectar. Revisa tu internet y recarga la página.":"El acceso todavía no está listo.",false);return}
 fb.initializeApp(cfg);auth=fb.auth();fs=fb.firestore();
-fs.enablePersistence({synchronizeTabs:true}).catch(function(){});
-auth.setPersistence(fb.auth.Auth.Persistence.SESSION).catch(function(){});
+/* si el equipo recuerda, no se toca: Firebase encuentra la sesión guardada; cambiarla aquí la volvería temporal */
+if(!recuerda())auth.setPersistence(fb.auth.Auth.Persistence.SESSION).catch(function(){});
 route();
 try{var aviso0=sessionStorage.getItem(SKEY);if(aviso0){sessionStorage.removeItem(SKEY);setTimeout(function(){if(!perfil)say(aviso0,false)},900)}}catch(e){}
-auth.onAuthStateChanged(onUser);
+/* si quedó pendiente borrar lo guardado de alguien a quien se sacó, se borra antes de empezar */
+var pend=false;try{pend=!!localStorage.getItem(LKEY)}catch(e){}
+(pend?fs.clearPersistence().then(function(){localStorage.removeItem(LKEY)}).catch(function(){}):Promise.resolve()).then(function(){
+  fs.enablePersistence({synchronizeTabs:true}).catch(function(){});
+  auth.onAuthStateChanged(onUser);
+});
 })();
 </script>
 </body>
